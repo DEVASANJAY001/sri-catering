@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test": "node scripts/test-integrity.mjs",
     "preview": "vite preview",
     "seed-admins": "node scripts/seedAdminUsers.mjs",
     "deploy:rules": "firebase deploy --only firestore:rules"
