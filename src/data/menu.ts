@@ -1,52 +1,113 @@
 import { MenuItem, MenuPackage } from '../types/menu';
 
+export interface ComplimentaryOfferTier {
+  memberLimit: number;
+  memberLabel: string;
+  title: string;
+  tamilTitle: string;
+  items: string[];
+  description: string;
+  tagline: string;
+  badge: string;
+}
+
+export const COMPLIMENTARY_OFFERS = {
+  header: 'Make Your Event More Special with Our Complimentary Offers',
+  tamilHeader: 'எங்கள் பிரத்யேக இலவச சலுகைகளுடன் உங்கள் நிகழ்வை மேலும் சிறப்பாக்குங்கள்',
+  subheading: 'Premium Catering • Professional Service • Memorable Celebrations',
+  tagline: "Let's Make Your Celebration Unforgettable",
+  flyerImageSrc: '/assets/images/complimentary-event-offers.jpeg',
+  tiers: [
+    {
+      memberLimit: 100,
+      memberLabel: 'Upto 100 Members',
+      title: 'Ice Cream Scoops',
+      tamilTitle: 'சுவையான ஐஸ்கிரீம் ஸ்கூப்ஸ்',
+      items: ['Rich Assorted Ice Cream Scoops'],
+      description: 'Chilled premium ice cream scoops served to delight all your dining guests.',
+      tagline: 'Sweet finale for your guests',
+      badge: 'Starter Tier',
+    },
+    {
+      memberLimit: 300,
+      memberLabel: 'Upto 300 Members',
+      title: 'Welcome Drinks',
+      tamilTitle: 'குளிர்ச்சியான வெல்கம் டிரிங்க்ஸ்',
+      items: ['Refreshing Welcome Drinks Bar', 'Plus Ice Cream Scoops'],
+      description: 'Chilled mocktails & fresh welcome drinks station to greet guests upon arrival.',
+      tagline: 'Warm royal welcome',
+      badge: 'Popular Tier',
+    },
+    {
+      memberLimit: 500,
+      memberLabel: 'Upto 500 Members',
+      title: 'Pop Corn & Cotton Candy',
+      tamilTitle: 'பாப்கார்ன் & பஞ்சுமிட்டாய் லைவ் ஸ்டால்',
+      items: ['Hot Buttered Pop Corn Live Machine', 'Fluffy Pink Cotton Candy Live Stall', 'Welcome Drinks', 'Ice Cream Scoops'],
+      description: 'Interactive live fun stalls spinning fresh cotton candy & popping hot popcorn for kids and families.',
+      tagline: 'Fun carnival experience',
+      badge: 'Celebration Special',
+    },
+    {
+      memberLimit: 800,
+      memberLabel: 'Upto 800 Members',
+      title: 'Fruits & Beeda',
+      tamilTitle: 'பழங்கள் & பாரம்பரிய இனிப்பு பீடா',
+      items: ['Exquisite Fresh Cut Fruit Display', 'Traditional Sweet Beeda (Paan) Counter', 'Pop Corn Live Machine', 'Cotton Candy Live Stall', 'Welcome Drinks', 'Ice Cream Scoops'],
+      description: 'Grand carved fruit buffet presentation with authentic digestif sweet beeda counter for a royal feast send-off.',
+      tagline: 'Grand royal hospitality',
+      badge: 'Grand Royal Tier',
+    },
+  ],
+};
+
 export const MENU_PACKAGES: MenuPackage[] = [
   {
     id: 'pkg-chicken-biryani',
-    name: 'Tamil Dum Chicken Biryani Package',
-    tamilName: 'சிக்கன் பிரியாணி இலை சாப்பாடு (₹200/-)',
-    priceTag: '₹200 / Leaf',
-    perLeafPrice: 200,
-    highlight: 'Grand Non-Veg Feast • Free Ice Cream & Service for 100+ Guests',
-    description: 'Tender chicken dum biryani cooked with aromatic spices, served hot with bread halwa, chilled onion raitha, and brinjal gravy on fresh plantain leaf. Complimentary ice cream and service staff included for orders above 100 guests.',
+    name: 'Authentic Wood-Fired Chicken Biryani Package',
+    tamilName: 'விறகடுப்பு சிக்கன் பிரியாணி இலை சாப்பாடு (₹250/-)',
+    priceTag: '₹250 / Leaf',
+    perLeafPrice: 250,
+    highlight: 'Traditional Taste • Rich Aroma • Royal Feast',
+    description: 'Authentic Tamil wood-fired chicken dum biryani cooked over real firewood with pure country ghee and fragrant spices. Complete banana leaf feast served with Crispy Chicken 65, Bread Halwa, Onion Raitha, Brinjal Curry, and Water Bottle.',
     category: 'leaf-meal',
     dietaryNorm: 'halal-non-veg',
     features: [
-      'Tamil Dum Chicken Biryani (With succulent chicken piece)',
+      'Wood-Fired Chicken Dum Biryani',
+      'Crispy Chicken 65 (Included)',
       'Rich Bread Halwa with fried cashews',
-      'Creamy Onion Raitha',
-      'Traditional Brinjal Gravy',
-      'Plantain Leaf Plate',
-      'Packaged Drinking Water (300ml)',
-      'Optional: Chicken 65 Added (+₹50/-)',
-      'Orders > 100 Guests: Complimentary Ice Cream & Full Service Staff'
+      'Chilled Creamy Onion Raitha',
+      'Traditional Brinjal Curry (Ennai Kathirikai)',
+      'Fresh Banana Leaf Service',
+      'Packaged Drinking Water Bottle',
+      'Eligible for Tiered Complimentary Live Stalls (100 - 800+ guests)'
     ],
     imageSrc: '/assets/images/packages/pkg-chicken-biryani.jpg',
-    flyerImageSrc: '/assets/images/WhatsApp Image 2026-10-07 at 9.29.39 PM.jpeg',
-    badge: 'Popular Choice'
+    flyerImageSrc: '/assets/images/wood-fire-chicken-biryani-250.jpeg',
+    badge: 'Popular Feast'
   },
   {
     id: 'pkg-mutton-biryani',
-    name: 'Authentic Wood-Fire Mutton Biryani Package',
-    tamilName: 'விறகடுப்பு மட்டன் பிரியாணி இலை சாப்பாடு (₹300/-)',
-    priceTag: '₹300 / Leaf',
-    perLeafPrice: 300,
-    highlight: 'Royal Non-Veg Feast • Free Ice Cream & Service for 100+ Guests',
-    description: 'Slow-cooked traditional Seeraga Samba mutton biryani prepared with firewood, served on banana leaf with complete royal accompaniments. Complimentary ice cream and service staff included for orders above 100 guests.',
+    name: 'Authentic Wood-Fired Mutton Biryani Package',
+    tamilName: 'விறகடுப்பு மட்டன் பிரியாணி இலை சாப்பாடு (₹350/-)',
+    priceTag: '₹350 / Leaf',
+    perLeafPrice: 350,
+    highlight: 'Traditional Taste • Rich Aroma • Royal Feast',
+    description: 'Our crown jewel. Tender goat meat slow-cooked with aromatic Seeraga Samba rice over real firewood and country ghee. Served on banana leaf with Crispy Chicken 65, Bread Halwa, Onion Raitha, Brinjal Curry, and Water Bottle.',
     category: 'leaf-meal',
     dietaryNorm: 'halal-non-veg',
     features: [
-      'Wood-Fire Mutton Biryani (Seeraga Samba rice)',
+      'Wood-Fired Mutton Dum Biryani (Seeraga Samba rice)',
+      'Crispy Chicken 65 (Included)',
       'Sweet Bread Halwa with fried cashews',
-      'Chilled Onion Raitha',
+      'Chilled Creamy Onion Raitha',
       'Ennai Kathirikai (Brinjal Curry)',
       'Fresh Banana Leaf Service',
-      'Packaged Drinking Water (300ml)',
-      'Optional: Chicken 65 Added (+₹50/-)',
-      'Orders > 100 Guests: Complimentary Ice Cream & Full Service Staff'
+      'Packaged Drinking Water Bottle',
+      'Eligible for Tiered Complimentary Live Stalls (100 - 800+ guests)'
     ],
     imageSrc: '/assets/images/packages/pkg-mutton-biryani.jpg',
-    flyerImageSrc: '/assets/images/WhatsApp Image 2026-10-07 at 9.29.06 PM.jpeg',
+    flyerImageSrc: '/assets/images/wood-fire-mutton-biryani-350.jpeg',
     badge: 'Best Seller'
   },
   {
@@ -386,7 +447,7 @@ export const MENU_ITEMS: MenuItem[] = [
     servingNorm: 'banana-leaf',
     isPopular: true,
     isChefSpecial: true,
-    packageAssociation: ['₹300 Mutton Biryani Leaf Meal', 'Grand Royal Wedding', 'Complete Wedding Lineup']
+    packageAssociation: ['₹350 Mutton Biryani Leaf Meal', 'Grand Royal Wedding', 'Complete Wedding Lineup']
   },
   {
     id: 'm-18',
@@ -398,19 +459,19 @@ export const MENU_ITEMS: MenuItem[] = [
     dietaryNorm: 'halal-non-veg',
     servingNorm: 'banana-leaf',
     isPopular: true,
-    packageAssociation: ['₹200 Chicken Biryani Leaf Meal', 'Grand Royal Wedding', 'Mega Celebration']
+    packageAssociation: ['₹250 Chicken Biryani Leaf Meal', 'Grand Royal Wedding', 'Mega Celebration']
   },
   {
     id: 'm-19',
     name: 'Crispy Chicken 65',
     tamilName: 'சிக்கன் 65',
     category: 'Non-Veg & Biryani',
-    description: 'Crunchy deep-fried boneless chicken cubes tossed with curry leaves, ginger garlic paste, and crushed peppercorns (₹50/- add-on per leaf).',
+    description: 'Crunchy deep-fried boneless chicken cubes tossed with curry leaves, ginger garlic paste, and crushed peppercorns (Included in ₹250 & ₹350 Biryani Packages).',
     isVegetarian: false,
     dietaryNorm: 'halal-non-veg',
     servingNorm: 'buffet',
     isPopular: true,
-    packageAssociation: ['₹200 Chicken Biryani Leaf Meal', '₹300 Mutton Biryani Leaf Meal', 'Grand Royal Wedding', 'Complete Wedding Lineup', 'Add-on Leaf Meal']
+    packageAssociation: ['₹250 Chicken Biryani Leaf Meal', '₹350 Mutton Biryani Leaf Meal', 'Grand Royal Wedding', 'Complete Wedding Lineup', 'Add-on Leaf Meal']
   },
   {
     id: 'm-chk-gravy',
@@ -456,7 +517,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietaryNorm: 'pure-veg',
     servingNorm: 'banana-leaf',
     isPopular: true,
-    packageAssociation: ['₹200 Chicken Biryani', '₹300 Mutton Biryani', 'Grand Royal Wedding']
+    packageAssociation: ['₹250 Chicken Biryani', '₹350 Mutton Biryani', 'Grand Royal Wedding']
   },
 
   // Traditional Veg Meals
@@ -718,7 +779,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietaryNorm: 'pure-veg',
     servingNorm: 'banana-leaf',
     isPopular: true,
-    packageAssociation: ['₹200 Chicken Biryani', '₹300 Mutton Biryani', 'Grand Royal Wedding']
+    packageAssociation: ['₹250 Chicken Biryani', '₹350 Mutton Biryani', 'Grand Royal Wedding']
   },
   {
     id: 'm-firni',

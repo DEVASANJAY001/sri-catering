@@ -24,6 +24,7 @@ import {
   Calendar,
   X,
   ExternalLink,
+  Gift,
 } from 'lucide-react';
 import {
   MENU_CATEGORIES,
@@ -37,6 +38,7 @@ import { Badge } from '../../components/common/Badge';
 import { MenuPackageCard } from '../../components/cards/MenuCard';
 import { Modal } from '../../components/common/Modal';
 import { SEO } from '../../components/common/SEO';
+import { ComplimentaryOffersSection } from '../../components/common/ComplimentaryOffersSection';
 
 export const MenuPage: React.FC = () => {
   // Navigation & View Mode
@@ -188,9 +190,9 @@ export const MenuPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-12 sm:space-y-16">
       <SEO
-        title="Catering Menu & Published Tariff Packages (₹200 to ₹300 / Plate) | Sri Caterers Chennai"
-        description="Browse Sri Caterers complete catering menus and published tariffs. ₹200 Chicken Biryani, ₹300 Mutton Biryani, ₹299 Royal 39-item dinner, ₹160 Muhurtham tiffin, Seemantham baby shower feasts and live stalls. Complimentary ice cream & service for 100+ guests."
-        keywords="catering menu Chennai, biryani leaf price Chennai, 200 leaf catering Chennai, mutton biryani 300 leaf, marriage menu list Tamil, breakfast catering menu Chennai, Seemantham menu Chennai, baby shower catering"
+        title="Catering Menu & Published Tariff Packages (₹250 & ₹350 Biryani Feasts) | Sri Caterers Chennai"
+        description="Browse Sri Caterers complete catering menus and published tariffs. ₹250 Wood-Fired Chicken Biryani, ₹350 Wood-Fired Mutton Biryani (with Chicken 65 included), ₹299 Royal 39-item dinner, ₹160 Muhurtham tiffin, and 4-Tier Complimentary Event Offers up to 800 guests."
+        keywords="catering menu Chennai, chicken biryani 250 leaf, mutton biryani 350 leaf, biryani leaf price Chennai, complimentary catering offers, marriage menu list Tamil, breakfast catering menu Chennai, Seemantham menu Chennai, baby shower catering"
         canonicalPath="/menu"
       />
 
@@ -208,6 +210,14 @@ export const MenuPage: React.FC = () => {
 
         {/* Quick Section Anchor Pills */}
         <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
+          <button
+            onClick={() => scrollToSection('complimentary-offers')}
+            className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-maroon-900 text-amber-300 hover:bg-maroon-950 border border-gold/40 shadow-2xs transition-all flex items-center space-x-1.5 cursor-pointer"
+          >
+            <Gift className="w-3.5 h-3.5 text-gold" />
+            <span>Complimentary Offers (4 Tiers)</span>
+          </button>
+
           <button
             onClick={() => scrollToSection('packages-section')}
             className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-700 hover:text-maroon-900 hover:bg-stone-50 border border-stone-200 shadow-2xs transition-all flex items-center space-x-1.5 cursor-pointer"
@@ -244,16 +254,20 @@ export const MenuPage: React.FC = () => {
           </button>
         </div>
 
-        {/* Illustrative Notice Disclaimer */}
-        <div className="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/90 text-stone-700 text-xs flex items-start space-x-2 text-left max-w-2xl mx-auto shadow-2xs">
-          <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-          <p>
-            <strong>Special Catering Offer:</strong> For all biryani leaf packages, if the guest count is <strong>more than 100 guests</strong>, <strong>Ice Cream and Uniformed Service Staff are 100% Complimentary!</strong> Chicken Dum Biryani is ₹200/leaf, Wood-Fire Mutton Biryani is ₹300/leaf, and crispy Chicken 65 add-on is ₹50/leaf.
-          </p>
-        </div>
-
         <KolamDivider theme="gold" />
       </div>
+
+      {/* Special Showcase: Tiered Complimentary Event Offers */}
+      <ComplimentaryOffersSection
+        onPreviewImage={(src, title) =>
+          setPreviewImage({
+            src,
+            title,
+            images: [src],
+            activeIndex: 0,
+          })
+        }
+      />
 
       {/* 2. Official Menu Packages Showcase */}
       <section id="packages-section" className="space-y-6 scroll-mt-24">

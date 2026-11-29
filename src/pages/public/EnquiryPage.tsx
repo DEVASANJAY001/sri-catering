@@ -19,6 +19,7 @@ import {
   ChevronUp,
   X,
   Plus,
+  Gift,
 } from 'lucide-react';
 import { enquirySchema, EnquiryFormValues } from '../../schemas/enquirySchema';
 import { enquiryService } from '../../services/enquiries';
@@ -273,6 +274,29 @@ export const EnquiryPage: React.FC = () => {
               />
             </div>
 
+            {/* Complimentary Celebration Offers Banner */}
+            <div className="bg-gradient-to-r from-maroon-950 via-maroon-900 to-stone-900 text-white rounded-2xl p-3.5 sm:p-4 border border-gold/40 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="flex items-center gap-3 text-left">
+                <div className="w-9 h-9 rounded-xl bg-gold/20 flex items-center justify-center shrink-0 border border-gold/40">
+                  <Gift className="w-4 h-4 text-gold" />
+                </div>
+                <div>
+                  <h4 className="font-serif font-bold text-xs sm:text-sm text-amber-200">
+                    Complimentary Celebration Offers Active
+                  </h4>
+                  <p className="text-[11px] text-stone-300">
+                    100 Members: Ice Cream • 300: Welcome Drinks • 500: Popcorn &amp; Cotton Candy • 800: Fruits &amp; Beeda
+                  </p>
+                </div>
+              </div>
+              <Link
+                to="/menu#complimentary-offers"
+                className="text-xs font-bold text-amber-300 hover:text-white underline underline-offset-2 shrink-0"
+              >
+                View Offer Tiers &rarr;
+              </Link>
+            </div>
+
             {/* Quick Note about requirements */}
             <div className="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3 flex items-center gap-2.5 text-xs text-maroon-950">
               <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
@@ -493,16 +517,66 @@ export const EnquiryPage: React.FC = () => {
                         {errors.guestCount && (
                           <p className="text-xs text-red-600 mt-1">{errors.guestCount.message}</p>
                         )}
-                        {Number(currentGuestCount) > 100 ? (
-                          <div className="mt-1.5 flex items-center space-x-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1">
-                            <span>🎉</span>
-                            <span>Orders over 100 guests: <strong>Complimentary Ice Cream &amp; Service Staff unlocked!</strong></span>
-                          </div>
-                        ) : (
-                          <p className="text-[11px] text-stone-500 mt-1">
-                            ✨ <span className="font-semibold text-maroon-900">Special Offer:</span> Orders of more than 100 guests include <strong>Complimentary Ice Cream &amp; Service Staff!</strong>
-                          </p>
-                        )}
+                        {(() => {
+                          const count = Number(currentGuestCount) || 0;
+                          if (count >= 800) {
+                            return (
+                              <div className="mt-2 p-2.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-900 space-y-1">
+                                <div className="font-bold flex items-center gap-1.5 text-purple-950">
+                                  <span>👑</span>
+                                  <span>Grand Royal Tier 4 Unlocked (800+ Members)!</span>
+                                </div>
+                                <p className="text-[11px] text-purple-800 leading-snug">
+                                  <strong>100% Complimentary:</strong> Fresh Cut Fruits Buffet &amp; Sweet Beeda Stall + Pop Corn &amp; Cotton Candy Live Counters + Welcome Drinks + Ice Cream Scoops!
+                                </p>
+                              </div>
+                            );
+                          }
+                          if (count >= 500) {
+                            return (
+                              <div className="mt-2 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1">
+                                <div className="font-bold flex items-center gap-1.5 text-rose-950">
+                                  <span>🍿</span>
+                                  <span>Celebration Tier 3 Unlocked (500+ Members)!</span>
+                                </div>
+                                <p className="text-[11px] text-rose-800 leading-snug">
+                                  <strong>100% Complimentary:</strong> Pop Corn &amp; Cotton Candy Live Spinning Stalls + Welcome Drinks + Ice Cream Scoops!
+                                </p>
+                              </div>
+                            );
+                          }
+                          if (count >= 300) {
+                            return (
+                              <div className="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
+                                <div className="font-bold flex items-center gap-1.5 text-amber-950">
+                                  <span>🍹</span>
+                                  <span>Popular Tier 2 Unlocked (300+ Members)!</span>
+                                </div>
+                                <p className="text-[11px] text-amber-800 leading-snug">
+                                  <strong>100% Complimentary:</strong> Welcome Drinks Mocktail Bar + Ice Cream Scoops!
+                                </p>
+                              </div>
+                            );
+                          }
+                          if (count >= 100) {
+                            return (
+                              <div className="mt-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
+                                <div className="font-bold flex items-center gap-1.5 text-emerald-950">
+                                  <span>🍨</span>
+                                  <span>Starter Tier 1 Unlocked (100+ Members)!</span>
+                                </div>
+                                <p className="text-[11px] text-emerald-800 leading-snug">
+                                  <strong>100% Complimentary:</strong> Chilled Rich Ice Cream Scoops served to all guests!
+                                </p>
+                              </div>
+                            );
+                          }
+                          return (
+                            <p className="text-[11px] text-stone-500 mt-1">
+                              🎁 <span className="font-semibold text-maroon-900">Complimentary Stalls:</span> 100+ gets Ice Cream, 300+ gets Welcome Drinks, 500+ gets Pop Corn &amp; Cotton Candy, 800+ gets Fruits &amp; Beeda!
+                            </p>
+                          );
+                        })()}
                       </div>
                     </div>
 

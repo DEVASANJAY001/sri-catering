@@ -24,6 +24,7 @@ import { MediaCard } from '../../components/cards/MediaCard';
 import { Modal } from '../../components/common/Modal';
 import { SEO } from '../../components/common/SEO';
 import { FAQSection } from '../../components/common/FAQSection';
+import { ComplimentaryOffersSection } from '../../components/common/ComplimentaryOffersSection';
 
 export const HomePage: React.FC = () => {
   const [activeVideoModal, setActiveVideoModal] = useState<MediaAsset | null>(null);
@@ -222,7 +223,7 @@ export const HomePage: React.FC = () => {
               Popular Catering Feasts &amp; Combos
             </h2>
             <p className="text-xs sm:text-sm text-stone-600">
-              Explore our best-selling packages starting from ₹200/leaf up to full ₹1.98 Lakh mega wedding event packages.
+              Explore our authentic wood-fired biryani packages (₹250 &amp; ₹350) and grand wedding celebration feasts.
             </p>
             <KolamDivider theme="maroon" className="my-2" />
           </div>
@@ -313,6 +314,11 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* Special Showcase: Tiered Complimentary Event Offers */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ComplimentaryOffersSection />
       </section>
 
       {/* 5. Live Videos & Preparation Showcase */}

@@ -12,7 +12,7 @@ export const FAQS: FAQItem[] = [
   {
     question: 'What catering packages and per-leaf prices are offered by Sri Caterers Chennai?',
     answer:
-      'We offer budget-friendly to royal wedding packages. Our Tamil Dum Chicken Biryani feast starts from ₹200 per leaf with bread halwa and accompaniments (optional Chicken 65 add-on at ₹50). Our Wood-Fire Mutton Biryani package is ₹300 per leaf with Seeraga Samba mutton biryani, brinjal gravy, and payasam. Special Offer: For all orders above 100 guests, Ice Cream and Uniformed Service Staff are completely complimentary! We also offer all-inclusive mega celebration packages like ₹1,75,000 and ₹1.98 Lakh (600 guests) including live counters, veg feasts, and complete event staff.',
+      'We offer authentic wood-fired non-veg feasts and royal wedding packages. Our Authentic Wood-Fired Chicken Biryani package is ₹250 per leaf (includes Chicken Biryani, Crispy Chicken 65, Bread Halwa, Onion Raitha, Brinjal Curry, Banana Leaf & Water Bottle). Our Authentic Wood-Fired Mutton Biryani package is ₹350 per leaf with tender Seeraga Samba mutton dum biryani and Chicken 65 included. Special Privilege: Enjoy tiered complimentary live counters—100+ guests get free Ice Cream Scoops, 300+ get Welcome Drinks, 500+ get Pop Corn & Cotton Candy live machines, and 800+ get a Grand Fresh Fruit Buffet & Sweet Beeda counter!',
   },
   {
     question: 'Do you provide 100% pure vegetarian and Halal non-vegetarian catering?',

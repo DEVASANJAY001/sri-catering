@@ -60,8 +60,8 @@ export const siteConfig = {
     },
     {
       title: "Affordable & Transparent",
-      description: "Packages starting from ₹200/- per leaf up to grand all-inclusive ₹1.98 Lakh celebration packages. Complimentary ice cream & service for 100+ guests.",
-      simpleDesc: "Packages from ₹200/leaf up to grand ₹1.98 Lakh combos."
+      description: "Packages starting from ₹250/- per leaf up to grand all-inclusive ₹1.98 Lakh celebration packages. Tiered complimentary live counters for 100 to 800+ guests.",
+      simpleDesc: "Packages from ₹250/leaf up to grand ₹1.98 Lakh combos."
     }
   ],
 
