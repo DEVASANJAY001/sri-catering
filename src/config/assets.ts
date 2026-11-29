@@ -55,6 +55,10 @@ export const MEDIA_ASSETS: {
       id: 'img-mutton-biryani-pkg',
       type: 'image',
       src: '/assets/images/wood-fire-mutton-biryani-350.jpeg',
+      images: [
+        '/assets/images/wood-fire-mutton-biryani-350.jpeg',
+        '/assets/images/WhatsApp Image 2026-11-29 at 9.32.19 AM.jpeg',
+      ],
       title: 'Authentic Wood-Fired Mutton Biryani Package (₹350/-)',
       description: 'Banana leaf presentation with Wood-Fired Mutton Biryani, Crispy Chicken 65, Bread Halwa, Onion Raitha, Brinjal Curry & Bottled Water.',
       category: 'package',
@@ -65,6 +69,10 @@ export const MEDIA_ASSETS: {
       id: 'img-chicken-biryani-pkg',
       type: 'image',
       src: '/assets/images/wood-fire-chicken-biryani-250.jpeg',
+      images: [
+        '/assets/images/wood-fire-chicken-biryani-250.jpeg',
+        '/assets/images/WhatsApp Image 2026-11-29 at 9.32.20 AM (1).jpeg',
+      ],
       title: 'Authentic Wood-Fired Chicken Biryani Package (₹250/-)',
       description: 'Traditional Tamil wood-fired Dum Biryani feast served on banana leaf with Crispy Chicken 65, Bread Halwa, Onion Raitha, and Brinjal Curry.',
       category: 'package',
@@ -75,6 +83,11 @@ export const MEDIA_ASSETS: {
       id: 'img-complimentary-offers',
       type: 'image',
       src: '/assets/images/complimentary-event-offers.jpeg',
+      images: [
+        '/assets/images/complimentary-event-offers.jpeg',
+        '/assets/images/WhatsApp Image 2026-11-29 at 9.32.20 AM.jpeg',
+        '/assets/images/WhatsApp Image 2026-11-29 at 9.32.20 AM (2).jpeg',
+      ],
       title: 'Complimentary Event Offers (100 to 800+ Members)',
       description: 'Tiered complimentary live stalls: Ice Cream Scoops, Welcome Drinks Bar, Pop Corn & Cotton Candy, and Fresh Fruits & Beeda Counter.',
       category: 'package',

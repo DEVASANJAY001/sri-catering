@@ -15,7 +15,7 @@ export const siteConfig = {
   whatsappNumber: "918608188101",
   whatsappUrl: "https://wa.me/918608188101?text=Hello%20Sri%20Caterers,%20I%20would%20like%20to%20enquire%20about%20catering%20services%20for%20my%20event.",
   email: "sricateres001@gmail.com",
-  instagramHandle: "@sricaterers",
+  instagramHandle: "@sri_catereres",
   instagramUrl: "https://www.instagram.com/sri_catereres",
   
   locations: {
