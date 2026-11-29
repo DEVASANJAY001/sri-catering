@@ -20,7 +20,6 @@ interface FlyerCardItem {
   id: string;
   title: string;
   tamilTitle: string;
-  badge: string;
   badgeType: 'maroon' | 'gold' | 'turmeric' | 'leaf';
   priceTag: string;
   imageSrc: string;
@@ -36,7 +35,6 @@ const FLYER_ITEMS: FlyerCardItem[] = [
     id: 'flyer-mutton-biryani',
     title: 'Wood-Fired Mutton Biryani',
     tamilTitle: 'விறகடுப்பு மட்டன் பிரியாணி இலை சாப்பாடு',
-    badge: '₹350 / Leaf',
     badgeType: 'maroon',
     priceTag: '₹350/- Per Leaf',
     imageSrc: '/assets/images/wood-fire-mutton-biryani-350.jpeg',
@@ -60,7 +58,6 @@ const FLYER_ITEMS: FlyerCardItem[] = [
     id: 'flyer-chicken-biryani',
     title: 'Wood-Fired Chicken Biryani',
     tamilTitle: 'விறகடுப்பு சிக்கன் பிரியாணி இலை சாப்பாடு',
-    badge: '₹250 / Leaf',
     badgeType: 'gold',
     priceTag: '₹250/- Per Leaf',
     imageSrc: '/assets/images/wood-fire-chicken-biryani-250.jpeg',
@@ -84,7 +81,6 @@ const FLYER_ITEMS: FlyerCardItem[] = [
     id: 'flyer-complimentary-v2',
     title: 'Complimentary Event Offers',
     tamilTitle: 'விழா சிறப்பு இலவச சலுகைகள் (100 - 800 நபர்கள்)',
-    badge: 'Free Privilege',
     badgeType: 'turmeric',
     priceTag: '100% Free Live Setup',
     imageSrc: '/assets/images/complimentary-event-offers.jpeg',
@@ -106,9 +102,8 @@ const FLYER_ITEMS: FlyerCardItem[] = [
     id: 'flyer-complimentary-v1',
     title: 'Celebration Privileges & Stalls',
     tamilTitle: 'எல்லோர்க்கும் எல்லாம் - பிரத்யேக விழா உபசரிப்பு',
-    badge: 'Live Counters',
     badgeType: 'leaf',
-    priceTag: 'Included Privilege',
+    priceTag: 'Free Event Privilege',
     imageSrc: '/assets/images/WhatsApp Image 2026-11-29 at 9.32.20 AM (2).jpeg',
     alt: 'Sri Caterers Celebration Privileges & Live Stalls Flyer',
     description: 'Complete royal event management perks designed to give your guests an unforgettable dining and carnival experience.',
@@ -194,7 +189,7 @@ export const ComplimentaryOffersSection: React.FC<ComplimentaryOffersSectionProp
                     flyer.badgeType
                   )}`}
                 >
-                  {flyer.badge}
+                  {flyer.priceTag}
                 </span>
               </div>
             </div>
@@ -262,13 +257,10 @@ export const ComplimentaryOffersSection: React.FC<ComplimentaryOffersSectionProp
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
                   <span
-                    className={`px-2.5 py-0.5 rounded-md text-xs font-black border ${getBadgeClasses(
+                    className={`px-3 py-1 rounded-lg text-xs font-black border ${getBadgeClasses(
                       selectedFlyer.badgeType
                     )}`}
                   >
-                    {selectedFlyer.badge}
-                  </span>
-                  <span className="text-xs font-bold text-stone-500">
                     {selectedFlyer.priceTag}
                   </span>
                 </div>
