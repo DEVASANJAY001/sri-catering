@@ -13,6 +13,7 @@ import {
 import { InstagramIcon } from './InstagramIcon';
 import { siteConfig } from '../../config/siteConfig';
 import { MEDIA_ASSETS } from '../../config/assets';
+import { getWhatsAppUrl, openWhatsAppWithContext } from '../../utils/whatsapp';
 
 export const Footer: React.FC = () => {
   return (
@@ -24,10 +25,14 @@ export const Footer: React.FC = () => {
             Serving auspicious wedding banquets, corporate meetings & family gatherings across Tamil Nadu.
           </p>
           <a
-            href={siteConfig.whatsappUrl}
+            href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center text-amber-300 font-semibold hover:text-white transition-colors"
+            onClick={(e) => {
+              e.preventDefault();
+              openWhatsAppWithContext();
+            }}
+            className="inline-flex items-center text-amber-300 font-semibold hover:text-white transition-colors cursor-pointer"
           >
             <MessageCircle className="w-4 h-4 mr-1 text-emerald-400" />
             Quick Booking on WhatsApp: {siteConfig.displayPhone}
@@ -79,10 +84,14 @@ export const Footer: React.FC = () => {
                 <InstagramIcon className="w-4 h-4" />
               </a>
               <a
-                href={siteConfig.whatsappUrl}
+                href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-stone-800 hover:bg-emerald-600 flex items-center justify-center text-stone-300 hover:text-white transition-all"
+                onClick={(e) => {
+                  e.preventDefault();
+                  openWhatsAppWithContext();
+                }}
+                className="w-9 h-9 rounded-full bg-stone-800 hover:bg-emerald-600 flex items-center justify-center text-stone-300 hover:text-white transition-all cursor-pointer"
                 title="Message on WhatsApp"
               >
                 <MessageCircle className="w-4 h-4" />

@@ -192,6 +192,39 @@ const storageRulesExist = fs.existsSync(storageRulesPath);
 assert(storageRulesExist, "storage.rules file exists and is present");
 
 // ----------------------------------------------------
+// AGENT 5: WHATSAPP LINK & CONTEXT AUDITOR
+// ----------------------------------------------------
+console.log('\n----------------------------------------------------');
+console.log('💬 AGENT 5: WhatsApp Contextual Link Auditor');
+console.log('----------------------------------------------------');
+
+const whatsappUtilPath = path.resolve('src/utils/whatsapp.ts');
+assert(fs.existsSync(whatsappUtilPath), "src/utils/whatsapp.ts utility exists");
+
+const whatsappComponents = [
+  'src/components/common/FloatingWhatsApp.tsx',
+  'src/components/common/ComplimentaryOffersSection.tsx',
+  'src/pages/public/ServiceDetailPage.tsx',
+  'src/pages/public/ContactPage.tsx',
+  'src/pages/public/EnquiryPage.tsx',
+  'src/pages/public/MenuPage.tsx',
+  'src/components/common/Navbar.tsx',
+  'src/components/common/Footer.tsx'
+];
+
+whatsappComponents.forEach(cmpPath => {
+  const fullPath = path.resolve(cmpPath);
+  const exists = fs.existsSync(fullPath);
+  if (exists) {
+    const code = fs.readFileSync(fullPath, 'utf-8');
+    const usesUtil = code.includes('getWhatsAppUrl') || code.includes('openWhatsAppWithContext');
+    assert(usesUtil, `${path.basename(cmpPath)} includes contextual page/product link for WhatsApp`);
+  } else {
+    assert(false, `Component exists: ${cmpPath}`);
+  }
+});
+
+// ----------------------------------------------------
 // FINAL SUMMARY REPORT
 // ----------------------------------------------------
 console.log('\n====================================================');

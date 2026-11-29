@@ -28,6 +28,7 @@ import { CATERING_SERVICES } from '../../data/services';
 import { Enquiry } from '../../types/enquiry';
 import { KolamDivider } from '../../components/common/KolamDivider';
 import { Badge } from '../../components/common/Badge';
+import { getWhatsAppUrl, openWhatsAppWithContext } from '../../utils/whatsapp';
 import { Button } from '../../components/common/Button';
 import { firebaseTrafficService } from '../../services/analytics/FirebaseTrafficService';
 import { SEO } from '../../components/common/SEO';
@@ -223,10 +224,22 @@ export const EnquiryPage: React.FC = () => {
           {/* Instant Connect & Navigation Buttons */}
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hi%20Sri%20Caterers,%20I%20just%20submitted%20Enquiry%20ID%20${submittedEnquiry.id}%20for%20my%20event%20on%20${submittedEnquiry.eventDate}.`}
+              href={getWhatsAppUrl({
+                enquiryId: submittedEnquiry.id,
+                customText: `I submitted an event enquiry for ${submittedEnquiry.eventType} (${submittedEnquiry.guestCount} guests) on ${submittedEnquiry.eventDate}.`,
+                pageUrl: `/enquiry?id=${submittedEnquiry.id}`,
+              })}
+              onClick={(e) => {
+                e.preventDefault();
+                openWhatsAppWithContext({
+                  enquiryId: submittedEnquiry.id,
+                  customText: `I submitted an event enquiry for ${submittedEnquiry.eventType} (${submittedEnquiry.guestCount} guests) on ${submittedEnquiry.eventDate}.`,
+                  pageUrl: `/enquiry?id=${submittedEnquiry.id}`,
+                });
+              }}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer"
             >
               <MessageCircle className="w-4 h-4 mr-2" />
               <span>Message Us on WhatsApp Now</span>

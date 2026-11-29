@@ -25,6 +25,7 @@ import {
   X,
   ExternalLink,
   Gift,
+  MessageCircle,
 } from 'lucide-react';
 import {
   MENU_CATEGORIES,
@@ -33,6 +34,7 @@ import {
 } from '../../data/menu';
 import { MenuPackage, MenuItem } from '../../types/menu';
 import { MEDIA_ASSETS } from '../../config/assets';
+import { getWhatsAppUrl, openWhatsAppWithContext } from '../../utils/whatsapp';
 import { KolamDivider } from '../../components/common/KolamDivider';
 import { Badge } from '../../components/common/Badge';
 import { MenuPackageCard } from '../../components/cards/MenuCard';
@@ -1103,11 +1105,34 @@ export const MenuPage: React.FC = () => {
                 </div>
 
                 {/* Modal Action CTA */}
-                <div className="pt-3 border-t border-stone-200 flex items-center justify-end space-x-3">
+                <div className="pt-3 border-t border-stone-200 flex flex-wrap items-center justify-end gap-2.5">
+                  <a
+                    href={getWhatsAppUrl({
+                      itemName: selectedPackageDetails.name,
+                      itemCategory: 'Menu Package',
+                      itemPrice: selectedPackageDetails.priceTag,
+                      pageUrl: `/menu?package=${encodeURIComponent(selectedPackageDetails.id)}`,
+                    })}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openWhatsAppWithContext({
+                        itemName: selectedPackageDetails.name,
+                        itemCategory: 'Menu Package',
+                        itemPrice: selectedPackageDetails.priceTag,
+                        pageUrl: `/menu?package=${encodeURIComponent(selectedPackageDetails.id)}`,
+                      });
+                    }}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100/70 text-emerald-800 font-bold text-xs flex items-center space-x-1.5 transition-all cursor-pointer"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>WhatsApp</span>
+                  </a>
                   <button
                     type="button"
                     onClick={handleClosePackageDetails}
-                    className="px-4 py-2.5 rounded-xl border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-100 transition-colors"
+                    className="px-4 py-2.5 rounded-xl border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
                   >
                     Close
                   </button>
@@ -1116,7 +1141,7 @@ export const MenuPage: React.FC = () => {
                     className="px-5 py-2.5 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white font-bold text-xs flex items-center space-x-1.5 shadow-md transition-all"
                   >
                     <Calendar className="w-3.5 h-3.5 text-gold mr-1" />
-                    <span>Book / Enquire for this Package</span>
+                    <span>Book / Enquire</span>
                   </Link>
                 </div>
               </div>

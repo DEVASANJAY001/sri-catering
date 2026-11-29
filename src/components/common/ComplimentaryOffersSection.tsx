@@ -9,6 +9,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { Modal } from './Modal';
+import { getWhatsAppUrl, openWhatsAppWithContext } from '../../utils/whatsapp';
 
 export interface ComplimentaryOffersSectionProps {
   onPreviewImage?: (src: string, title: string) => void;
@@ -305,12 +306,26 @@ export const ComplimentaryOffersSection: React.FC<ComplimentaryOffersSectionProp
                 </Link>
 
                 <a
-                  href={`https://wa.me/918608188101?text=${encodeURIComponent(
-                    selectedFlyer.whatsappText
-                  )}`}
+                  href={getWhatsAppUrl({
+                    itemName: selectedFlyer.title,
+                    itemCategory: 'Flyer Package',
+                    itemPrice: selectedFlyer.priceTag,
+                    customText: selectedFlyer.whatsappText,
+                    pageUrl: `/menu?package=${encodeURIComponent(selectedFlyer.enquiryParam)}`,
+                  })}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openWhatsAppWithContext({
+                      itemName: selectedFlyer.title,
+                      itemCategory: 'Flyer Package',
+                      itemPrice: selectedFlyer.priceTag,
+                      customText: selectedFlyer.whatsappText,
+                      pageUrl: `/menu?package=${encodeURIComponent(selectedFlyer.enquiryParam)}`,
+                    });
+                  }}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100/70 text-emerald-800 text-xs sm:text-sm font-bold transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100/70 text-emerald-800 text-xs sm:text-sm font-bold transition-all cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-600" />
                   <span>Enquire on WhatsApp</span>

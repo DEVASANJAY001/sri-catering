@@ -19,6 +19,7 @@ import { siteConfig } from '../../config/siteConfig';
 import { KolamDivider } from '../../components/common/KolamDivider';
 import { Badge } from '../../components/common/Badge';
 import { SEO } from '../../components/common/SEO';
+import { getWhatsAppUrl, openWhatsAppWithContext } from '../../utils/whatsapp';
 
 export const ServiceDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -332,10 +333,22 @@ export const ServiceDetailPage: React.FC = () => {
                 Call Now
               </a>
               <a
-                href={siteConfig.whatsappUrl}
+                href={getWhatsAppUrl({
+                  itemName: service.title,
+                  itemCategory: 'Catering Service',
+                  pageUrl: `/services/${service.slug}`,
+                })}
+                onClick={(e) => {
+                  e.preventDefault();
+                  openWhatsAppWithContext({
+                    itemName: service.title,
+                    itemCategory: 'Catering Service',
+                    pageUrl: `/services/${service.slug}`,
+                  });
+                }}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center px-3 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700 transition-colors"
+                className="flex items-center justify-center px-3 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700 transition-colors cursor-pointer"
               >
                 <MessageCircle className="w-3.5 h-3.5 mr-1.5" />
                 WhatsApp

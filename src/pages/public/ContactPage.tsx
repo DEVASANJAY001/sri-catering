@@ -26,6 +26,7 @@ import { GoogleMapLocationWindow } from '../../components/common/GoogleMapLocati
 import { enquiryService } from '../../services/enquiries';
 import { firebaseTrafficService } from '../../services/analytics/FirebaseTrafficService';
 import { Enquiry } from '../../types/enquiry';
+import { getWhatsAppUrl, openWhatsAppWithContext } from '../../utils/whatsapp';
 
 export const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -154,11 +155,21 @@ export const ContactPage: React.FC = () => {
                 Send event dates, hall locations, and receive menu package PDFs directly.
               </p>
               <a
-                href={siteConfig.whatsappUrl}
+                href={getWhatsAppUrl({
+                  pageUrl: '/contact',
+                  customText: 'Hello Sri Caterers! I would like to get in touch with you regarding catering services.',
+                })}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => firebaseTrafficService.recordEvent('whatsapp_click', 'Contact Page WhatsApp Card')}
-                className="inline-block text-sm font-bold text-emerald-700 hover:text-emerald-900 transition-colors"
+                onClick={(e) => {
+                  e.preventDefault();
+                  firebaseTrafficService.recordEvent('whatsapp_click', 'Contact Page WhatsApp Card');
+                  openWhatsAppWithContext({
+                    pageUrl: '/contact',
+                    customText: 'Hello Sri Caterers! I would like to get in touch with you regarding catering services.',
+                  });
+                }}
+                className="inline-block text-sm font-bold text-emerald-700 hover:text-emerald-900 transition-colors cursor-pointer"
               >
                 Chat on WhatsApp
               </a>
@@ -317,10 +328,22 @@ export const ContactPage: React.FC = () => {
 
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a
-                  href={`https://wa.me/918608188101?text=Hello%20Sri%20Caterers,%20I%20submitted%20an%20enquiry%20(Ref:%20${submittedEnquiry.id})%20for%20${encodeURIComponent(submittedEnquiry.eventType)}.`}
+                  href={getWhatsAppUrl({
+                    enquiryId: submittedEnquiry.id,
+                    customText: `I submitted an event enquiry for ${submittedEnquiry.eventType} (${submittedEnquiry.guestCount} guests) on ${submittedEnquiry.eventDate}.`,
+                    pageUrl: `/contact?enquiry=${submittedEnquiry.id}`,
+                  })}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openWhatsAppWithContext({
+                      enquiryId: submittedEnquiry.id,
+                      customText: `I submitted an event enquiry for ${submittedEnquiry.eventType} (${submittedEnquiry.guestCount} guests) on ${submittedEnquiry.eventDate}.`,
+                      pageUrl: `/contact?enquiry=${submittedEnquiry.id}`,
+                    });
+                  }}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-all"
+                  className="inline-flex items-center px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 mr-2" />
                   <span>Notify via WhatsApp</span>
