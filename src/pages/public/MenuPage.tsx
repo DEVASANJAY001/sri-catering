@@ -65,6 +65,34 @@ export const MenuPage: React.FC = () => {
   // URL search params for deep linking from Home Page or external links
   const [searchParams, setSearchParams] = useSearchParams();
   const packageParam = searchParams.get('package');
+  const searchQueryParam = searchParams.get('search') || searchParams.get('q');
+
+  // Sync dish search query parameter from URL
+  useEffect(() => {
+    if (searchQueryParam) {
+      setSearchQuery(searchQueryParam);
+      setTimeout(() => {
+        const el = document.getElementById('dishes-section');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 150);
+    }
+  }, [searchQueryParam]);
+
+  // Handle hash scrolling for #complimentary-offers, #packages-section, etc.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      setTimeout(() => {
+        const targetId = hash.replace('#', '');
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 200);
+    }
+  }, []);
 
   // Sync package query parameter with selectedPackageDetails modal
   useEffect(() => {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   Menu as MenuIcon,
@@ -8,14 +8,29 @@ import {
   CalendarCheck,
   ShieldCheck,
   Sparkles,
+  Search,
 } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 import { MEDIA_ASSETS } from '../../config/assets';
 import { firebaseTrafficService } from '../../services/analytics/FirebaseTrafficService';
+import { GlobalSearchModal } from './GlobalSearchModal';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchModalOpen, setSearchModalOpen] = useState(false);
   const location = useLocation();
+
+  // Global keyboard shortcut Ctrl+K or Cmd+K to open search palette
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchModalOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -121,8 +136,23 @@ export const Navbar: React.FC = () => {
               })}
             </div>
 
-            {/* Desktop CTA Button */}
-            <div className="hidden lg:flex items-center space-x-3">
+            {/* Desktop CTA & Search */}
+            <div className="hidden lg:flex items-center space-x-2.5">
+              {/* Global Search Button */}
+              <button
+                type="button"
+                onClick={() => setSearchModalOpen(true)}
+                className="flex items-center gap-2 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 hover:border-gold/60 text-stone-600 hover:text-maroon-800 text-xs font-semibold transition-all group cursor-pointer shadow-2xs"
+                title="Search packages, dishes, offers... (Ctrl+K)"
+              >
+                <Search className="w-3.5 h-3.5 text-stone-400 group-hover:text-maroon-800 transition-colors" />
+                <span className="hidden xl:inline">Search menu &amp; offers...</span>
+                <span className="xl:hidden">Search</span>
+                <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-stone-400 bg-white border border-stone-200 rounded shadow-2xs">
+                  ⌘K
+                </kbd>
+              </button>
+
               <Link
                 to="/enquiry"
                 className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-maroon-800 hover:bg-maroon-900 shadow-md shadow-maroon-950/15 hover:shadow-lg transition-all duration-200 active:scale-95 group"
@@ -132,8 +162,18 @@ export const Navbar: React.FC = () => {
               </Link>
             </div>
 
-            {/* Mobile Menu Button */}
-            <div className="flex lg:hidden items-center space-x-2">
+            {/* Mobile Header Buttons */}
+            <div className="flex lg:hidden items-center space-x-1.5">
+              <button
+                type="button"
+                onClick={() => setSearchModalOpen(true)}
+                className="p-2 rounded-lg text-charcoal hover:text-maroon-800 hover:bg-stone-100 focus:outline-none transition-colors"
+                aria-label="Search Sri Caterers"
+                title="Search packages & dishes"
+              >
+                <Search className="w-5 h-5 text-charcoal" />
+              </button>
+
               <Link
                 to="/enquiry"
                 className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-maroon-800 hover:bg-maroon-900 shadow-sm"
@@ -159,6 +199,24 @@ export const Navbar: React.FC = () => {
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-stone-200 bg-white px-4 pt-3 pb-6 space-y-2 shadow-xl animate-in slide-in-from-top-2 duration-200">
+            {/* Quick Search in Drawer */}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setSearchModalOpen(true);
+              }}
+              className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-stone-600 hover:text-maroon-800 hover:border-gold transition-all text-xs font-semibold"
+            >
+              <span className="flex items-center gap-2">
+                <Search className="w-4 h-4 text-maroon-800" />
+                <span>Search dishes, packages &amp; offers...</span>
+              </span>
+              <kbd className="text-[10px] font-mono text-stone-400 bg-white border border-stone-200 px-1.5 py-0.5 rounded">
+                Ctrl K
+              </kbd>
+            </button>
+
             {navLinks.map((link) => {
               const isActive =
                 link.path === '/'
@@ -213,6 +271,12 @@ export const Navbar: React.FC = () => {
           </div>
         )}
       </nav>
+
+      {/* Interactive Global Search Modal */}
+      <GlobalSearchModal
+        isOpen={searchModalOpen}
+        onClose={() => setSearchModalOpen(false)}
+      />
     </header>
   );
 };
