@@ -1,8 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Gift, ArrowRight, Eye, CheckCircle2, ShieldCheck, HeartHandshake, Award } from 'lucide-react';
-import { Badge } from './Badge';
-import { COMPLIMENTARY_OFFERS } from '../../data/menu';
+import {
+  Eye,
+  CalendarCheck,
+  MessageCircle,
+  CheckCircle2,
+  Sparkles,
+  ArrowRight,
+} from 'lucide-react';
+import { Modal } from './Modal';
 
 export interface ComplimentaryOffersSectionProps {
   onPreviewImage?: (src: string, title: string) => void;
@@ -10,164 +16,318 @@ export interface ComplimentaryOffersSectionProps {
   compact?: boolean;
 }
 
+interface FlyerCardItem {
+  id: string;
+  title: string;
+  tamilTitle: string;
+  badge: string;
+  badgeType: 'maroon' | 'gold' | 'turmeric' | 'leaf';
+  priceTag: string;
+  imageSrc: string;
+  alt: string;
+  description: string;
+  items: string[];
+  enquiryParam: string;
+  whatsappText: string;
+}
+
+const FLYER_ITEMS: FlyerCardItem[] = [
+  {
+    id: 'flyer-mutton-biryani',
+    title: 'Wood-Fired Mutton Biryani',
+    tamilTitle: 'விறகடுப்பு மட்டன் பிரியாணி இலை சாப்பாடு',
+    badge: '₹350 / Leaf',
+    badgeType: 'maroon',
+    priceTag: '₹350/- Per Leaf',
+    imageSrc: '/assets/images/wood-fire-mutton-biryani-350.jpeg',
+    alt: 'Authentic Wood-Fired Mutton Biryani Package Flyer',
+    description: 'Traditional wood-fire slow dum mutton biryani prepared with tender halal meat, aromatic seeraga samba rice, and authentic Tamil spices.',
+    items: [
+      'Wood-Fired Mutton Biryani',
+      'Crispy Chicken 65',
+      'Rich Bread Halwa',
+      'Creamy Onion Raitha',
+      'Traditional Brinjal Curry (Ennai Kathirikai)',
+      'Fresh Banana Leaf Service',
+      'Packaged Drinking Water Bottle',
+      'Complimentary Ice Cream & Service for 100+ Guests',
+    ],
+    enquiryParam: 'pkg-mutton-biryani',
+    whatsappText:
+      'Hello Sri Caterers, I would like to enquire about your ₹350 Authentic Wood-Fired Mutton Biryani package.',
+  },
+  {
+    id: 'flyer-chicken-biryani',
+    title: 'Wood-Fired Chicken Biryani',
+    tamilTitle: 'விறகடுப்பு சிக்கன் பிரியாணி இலை சாப்பாடு',
+    badge: '₹250 / Leaf',
+    badgeType: 'gold',
+    priceTag: '₹250/- Per Leaf',
+    imageSrc: '/assets/images/wood-fire-chicken-biryani-250.jpeg',
+    alt: 'Authentic Wood-Fired Chicken Biryani Package Flyer',
+    description: 'Firewood-cooked chicken biryani with succulent chicken pieces, golden ghee aroma, and authentic wedding banquet accompaniments.',
+    items: [
+      'Wood-Fired Chicken Biryani',
+      'Crispy Chicken 65',
+      'Rich Bread Halwa',
+      'Creamy Onion Raitha',
+      'Traditional Brinjal Curry (Ennai Kathirikai)',
+      'Fresh Banana Leaf Service',
+      'Packaged Drinking Water Bottle',
+      'Complimentary Ice Cream & Service for 100+ Guests',
+    ],
+    enquiryParam: 'pkg-chicken-biryani',
+    whatsappText:
+      'Hello Sri Caterers, I would like to enquire about your ₹250 Authentic Wood-Fired Chicken Biryani package.',
+  },
+  {
+    id: 'flyer-complimentary-v2',
+    title: 'Complimentary Event Offers',
+    tamilTitle: 'விழா சிறப்பு இலவச சலுகைகள் (100 - 800 நபர்கள்)',
+    badge: 'Free Privilege',
+    badgeType: 'turmeric',
+    priceTag: '100% Free Live Setup',
+    imageSrc: '/assets/images/complimentary-event-offers.jpeg',
+    alt: 'Sri Caterers Complimentary Event Offers Flyer',
+    description: 'As your celebration guest count grows, Sri Caterers treats your guests to free live dessert counters, drink bars, and carnival snack stalls at zero extra charge!',
+    items: [
+      'Upto 100 Members: Rich Ice Cream Scoops',
+      'Upto 300 Members: Chilled Welcome Drinks Station',
+      'Upto 500 Members: Live Pop Corn Machine & Pink Cotton Candy Stall',
+      'Upto 800 Members: Fresh Cut Fruits Display & Sweet Beeda Station',
+      'Includes Uniformed Stall Boys & Professional Equipment',
+      'Valid for Weddings, Receptions & Grand Family Celebrations',
+    ],
+    enquiryParam: 'complimentary-offers',
+    whatsappText:
+      'Hello Sri Caterers, I would like to know how to claim your Complimentary Event Offers (Ice cream, Welcome drinks, Popcorn & Cotton candy) for my function.',
+  },
+  {
+    id: 'flyer-complimentary-v1',
+    title: 'Celebration Privileges & Stalls',
+    tamilTitle: 'எல்லோர்க்கும் எல்லாம் - பிரத்யேக விழா உபசரிப்பு',
+    badge: 'Live Counters',
+    badgeType: 'leaf',
+    priceTag: 'Included Privilege',
+    imageSrc: '/assets/images/WhatsApp Image 2026-11-29 at 9.32.20 AM (2).jpeg',
+    alt: 'Sri Caterers Celebration Privileges & Live Stalls Flyer',
+    description: 'Complete royal event management perks designed to give your guests an unforgettable dining and carnival experience.',
+    items: [
+      'Live Ice Cream Scoops Station',
+      'Fresh Mocktail Welcome Drinks',
+      'Hot Butter Popcorn & Fluffy Cotton Candy',
+      'Premium Fruit Counter & Sweet Beeda',
+      'Full Banana Leaf Table Setting & Clean-up',
+      'Courteous Uniformed Service Boys',
+    ],
+    enquiryParam: 'complimentary-offers',
+    whatsappText:
+      'Hello Sri Caterers, I would like to enquire about your Celebration Event Privileges and Live Stalls.',
+  },
+];
+
 export const ComplimentaryOffersSection: React.FC<ComplimentaryOffersSectionProps> = ({
   onPreviewImage,
   className = '',
-  compact = false,
 }) => {
-  const handleOpenFlyer = () => {
-    if (onPreviewImage) {
-      onPreviewImage(
-        COMPLIMENTARY_OFFERS.flyerImageSrc,
-        'Sri Caterers - Official Complimentary Event Offers'
-      );
+  const [selectedFlyer, setSelectedFlyer] = useState<FlyerCardItem | null>(null);
+
+  const handleOpenDetails = (flyer: FlyerCardItem) => {
+    setSelectedFlyer(flyer);
+  };
+
+  const getBadgeClasses = (type: FlyerCardItem['badgeType']) => {
+    switch (type) {
+      case 'maroon':
+        return 'bg-maroon-900 text-white border-maroon-700';
+      case 'gold':
+        return 'bg-amber-100 text-amber-900 border-amber-300';
+      case 'turmeric':
+        return 'bg-turmeric-100 text-turmeric-900 border-turmeric-300';
+      case 'leaf':
+        return 'bg-emerald-100 text-emerald-900 border-emerald-300';
+      default:
+        return 'bg-stone-100 text-stone-800 border-stone-300';
     }
   };
 
   return (
-    <section
-      id="complimentary-offers"
-      className={`rounded-3xl bg-gradient-to-br from-maroon-950 via-stone-900 to-maroon-900 text-white p-6 sm:p-10 lg:p-12 border border-gold/40 shadow-2xl relative overflow-hidden ${className}`}
-    >
-      {/* Background Ornamentation */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-maroon-700/20 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
-
-      <div className="relative z-10 space-y-8">
-        {/* Header Block */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold-light text-xs font-bold tracking-wide uppercase">
-            <Gift className="w-3.5 h-3.5 text-gold" />
-            <span>Sri Caterers Event Privilege</span>
-          </div>
-
-          <h2 className="font-serif text-2xl sm:text-4xl font-extrabold text-white leading-tight">
-            Make Your Event More Special with Our{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-gold to-turmeric-400">
-              Complimentary Offers
-            </span>
-          </h2>
-
-          <p className="font-tamil text-sm sm:text-base text-amber-200/90 font-medium">
-            {COMPLIMENTARY_OFFERS.tamilHeader}
-          </p>
-
-          <p className="text-xs sm:text-sm text-stone-300 max-w-2xl mx-auto leading-relaxed">
-            As your celebration guest count grows, enjoy completely free live snack stalls, welcome drink bars, and dessert counters on us!
-          </p>
-
-          {/* Quick Flyer Preview Pill Button */}
-          {onPreviewImage && (
-            <div className="pt-2 flex justify-center">
-              <button
-                type="button"
-                onClick={handleOpenFlyer}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-amber-300 hover:text-amber-200 text-xs font-bold transition-all cursor-pointer shadow-xs"
-              >
-                <Eye className="w-4 h-4 text-gold" />
-                <span>View Official Offers Flyer</span>
-              </button>
-            </div>
-          )}
+    <section id="complimentary-offers" className={`space-y-6 ${className}`}>
+      {/* Clean, Subtle Header */}
+      <div className="text-center max-w-2xl mx-auto space-y-2">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-gold/40 text-maroon-900 text-xs font-bold tracking-wide uppercase">
+          <Sparkles className="w-3.5 h-3.5 text-gold-dark" />
+          <span>Featured Packages &amp; Complimentary Offers</span>
         </div>
+        <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-stone-900">
+          Official Menus &amp; Special Privileges
+        </h2>
+        <p className="text-xs sm:text-sm text-stone-600">
+          Tap <strong>View Details</strong> on any flyer below to see full inclusions and book an enquiry.
+        </p>
+      </div>
 
-        {/* 4 Tier Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {COMPLIMENTARY_OFFERS.tiers.map((tier, idx) => (
+      {/* Single Row of 4 Image Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        {FLYER_ITEMS.map((flyer) => (
+          <div
+            key={flyer.id}
+            className="group bg-white rounded-2xl border border-stone-200/90 hover:border-gold/60 p-3 sm:p-3.5 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+          >
+            {/* Flyer Image Container */}
             <div
-              key={tier.memberLimit}
-              className="rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-gold/50 p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden backdrop-blur-xs shadow-lg"
+              onClick={() => handleOpenDetails(flyer)}
+              className="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-stone-100 cursor-pointer mb-3 shadow-2xs group-hover:shadow transition-shadow"
             >
-              {/* Top Accent Gradient Bar */}
-              <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-400 via-gold to-turmeric-500 opacity-80 group-hover:opacity-100 transition-opacity" />
+              <img
+                src={flyer.imageSrc}
+                alt={flyer.alt}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-stone-900/10 group-hover:bg-stone-900/0 transition-colors" />
 
-              <div className="space-y-4">
-                {/* Member Badge & Step Indicator */}
-                <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-1 rounded-lg bg-gold/20 text-gold-light border border-gold/30 text-xs font-black tracking-wide">
-                    {tier.memberLabel}
+              {/* Price / Privilege Badge Overlay */}
+              <div className="absolute top-2.5 right-2.5">
+                <span
+                  className={`px-2.5 py-1 rounded-lg text-xs font-black shadow-xs border ${getBadgeClasses(
+                    flyer.badgeType
+                  )}`}
+                >
+                  {flyer.badge}
+                </span>
+              </div>
+            </div>
+
+            {/* Flyer Info */}
+            <div className="space-y-1.5 mb-3 flex-1">
+              <h3 className="font-serif font-bold text-sm sm:text-base text-stone-900 group-hover:text-maroon-800 transition-colors leading-tight">
+                {flyer.title}
+              </h3>
+              <p className="font-tamil text-xs text-stone-500 font-medium line-clamp-1">
+                {flyer.tamilTitle}
+              </p>
+            </div>
+
+            {/* Simple View Details Button */}
+            <button
+              type="button"
+              onClick={() => handleOpenDetails(flyer)}
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white text-xs sm:text-sm font-bold shadow-xs hover:shadow-md active:scale-98 transition-all cursor-pointer"
+            >
+              <Eye className="w-4 h-4 text-gold" />
+              <span>View Details</span>
+            </button>
+          </div>
+        ))}
+      </div>
+
+      {/* Details & Enquiry Modal */}
+      {selectedFlyer && (
+        <Modal
+          isOpen={Boolean(selectedFlyer)}
+          onClose={() => setSelectedFlyer(null)}
+          title={selectedFlyer.title}
+          maxWidth="2xl"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            {/* Left: Flyer Image */}
+            <div className="md:col-span-5 space-y-2">
+              <div
+                onClick={() => {
+                  if (onPreviewImage) {
+                    onPreviewImage(selectedFlyer.imageSrc, selectedFlyer.title);
+                  }
+                }}
+                className="relative rounded-2xl overflow-hidden border border-stone-200 bg-stone-100 shadow-xs cursor-zoom-in group"
+                title="Click to view full screen"
+              >
+                <img
+                  src={selectedFlyer.imageSrc}
+                  alt={selectedFlyer.alt}
+                  className="w-full h-auto max-h-[65vh] object-contain mx-auto"
+                />
+                <div className="absolute inset-0 bg-stone-900/30 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white text-xs font-bold gap-1.5">
+                  <Eye className="w-4 h-4" />
+                  <span>Zoom Flyer</span>
+                </div>
+              </div>
+              <p className="text-[11px] text-stone-400 text-center">
+                Click image to zoom full screen
+              </p>
+            </div>
+
+            {/* Right: Package Details & Enquiry Action */}
+            <div className="md:col-span-7 space-y-4">
+              <div>
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span
+                    className={`px-2.5 py-0.5 rounded-md text-xs font-black border ${getBadgeClasses(
+                      selectedFlyer.badgeType
+                    )}`}
+                  >
+                    {selectedFlyer.badge}
                   </span>
-                  <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider">
-                    Tier {idx + 1}
+                  <span className="text-xs font-bold text-stone-500">
+                    {selectedFlyer.priceTag}
                   </span>
                 </div>
 
-                {/* Perk Title */}
-                <div>
-                  <h3 className="font-serif text-lg sm:text-xl font-bold text-white group-hover:text-amber-300 transition-colors">
-                    {tier.title}
-                  </h3>
-                  <p className="font-tamil text-xs text-stone-300 mt-0.5">
-                    {tier.tamilTitle}
-                  </p>
-                </div>
-
-                {/* Description */}
-                <p className="text-xs text-stone-300 leading-relaxed">
-                  {tier.description}
+                <h3 className="font-serif text-xl sm:text-2xl font-black text-maroon-950">
+                  {selectedFlyer.title}
+                </h3>
+                <p className="font-tamil text-xs sm:text-sm text-stone-600 font-medium">
+                  {selectedFlyer.tamilTitle}
                 </p>
+              </div>
 
-                {/* Inclusions List */}
-                <div className="pt-2 border-t border-white/10 space-y-1.5">
-                  <span className="text-[10px] uppercase tracking-wider text-amber-300 font-bold block">
-                    Complimentary Inclusions:
-                  </span>
-                  {tier.items.map((item, i) => (
-                    <div key={i} className="flex items-start gap-1.5 text-xs text-stone-200">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                      <span className="leading-snug">{item}</span>
+              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                {selectedFlyer.description}
+              </p>
+
+              {/* Inclusions List */}
+              <div className="space-y-2 pt-2 border-t border-stone-200">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500">
+                  Package Inclusions &amp; Highlights:
+                </h4>
+                <div className="space-y-1.5">
+                  {selectedFlyer.items.map((item, idx) => (
+                    <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-stone-700">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Bottom Tagline / Status */}
-              <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
-                <span className="text-amber-200/90 font-medium">
-                  {tier.tagline}
-                </span>
-                <span className="font-bold text-emerald-400">100% Free</span>
+              {/* Action Buttons: Enquiry + WhatsApp */}
+              <div className="pt-4 border-t border-stone-200 space-y-2.5">
+                <Link
+                  to={`/enquiry?package=${encodeURIComponent(selectedFlyer.enquiryParam)}`}
+                  onClick={() => setSelectedFlyer(null)}
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white text-sm font-bold shadow-md hover:shadow-lg transition-all"
+                >
+                  <CalendarCheck className="w-4 h-4 text-gold" />
+                  <span>Enquire for This Package</span>
+                  <ArrowRight className="w-4 h-4 ml-1" />
+                </Link>
+
+                <a
+                  href={`https://wa.me/918608188101?text=${encodeURIComponent(
+                    selectedFlyer.whatsappText
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100/70 text-emerald-800 text-xs sm:text-sm font-bold transition-all"
+                >
+                  <MessageCircle className="w-4 h-4 text-emerald-600" />
+                  <span>Enquire on WhatsApp</span>
+                </a>
               </div>
             </div>
-          ))}
-        </div>
-
-        {/* 3 Core Quality Pillars */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/10 text-center">
-          <div className="flex items-center justify-center gap-2 p-3 rounded-xl bg-white/5 border border-white/5">
-            <Award className="w-4 h-4 text-gold shrink-0" />
-            <span className="text-xs font-bold text-stone-200">Premium Catering Quality</span>
           </div>
-          <div className="flex items-center justify-center gap-2 p-3 rounded-xl bg-white/5 border border-white/5">
-            <ShieldCheck className="w-4 h-4 text-gold shrink-0" />
-            <span className="text-xs font-bold text-stone-200">Professional Uniformed Service</span>
-          </div>
-          <div className="flex items-center justify-center gap-2 p-3 rounded-xl bg-white/5 border border-white/5">
-            <HeartHandshake className="w-4 h-4 text-gold shrink-0" />
-            <span className="text-xs font-bold text-stone-200">Memorable Celebrations Guaranteed</span>
-          </div>
-        </div>
-
-        {/* Call to Action Footer */}
-        <div className="text-center pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link
-            to="/enquiry"
-            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl font-bold text-sm text-maroon-950 bg-gradient-to-r from-amber-300 via-gold to-turmeric-400 hover:from-amber-400 hover:to-turmeric-500 shadow-xl transition-all cursor-pointer group"
-          >
-            <span>Claim Complimentary Offers in Your Enquiry</span>
-            <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-          </Link>
-
-          <a
-            href="https://wa.me/918608188101?text=Hi%20Sri%20Caterers,%20I%20would%20like%20to%20know%20more%20about%20your%20Complimentary%20Event%20Offers%20for%20my%20function."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all"
-          >
-            <span>Ask on WhatsApp</span>
-          </a>
-        </div>
-      </div>
+        </Modal>
+      )}
     </section>
   );
 };
