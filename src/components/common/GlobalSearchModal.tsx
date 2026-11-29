@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   Search,
@@ -63,6 +64,18 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
+
+  // Lock body scroll when search modal is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
 
   // Clean, fast fuzzy/token search helper
   const cleanTokens = useMemo(() => {
@@ -148,13 +161,13 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
 
   if (!isOpen) return null;
 
-  return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-950/70 backdrop-blur-xs flex items-start justify-center p-3 sm:p-6 pt-12 sm:pt-20 animate-in fade-in duration-200">
+  return createPortal(
+    <div className="fixed inset-0 z-[100000] overflow-y-auto bg-stone-950/80 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 pt-16 sm:pt-24 animate-in fade-in duration-200">
       {/* Click outside backdrop */}
-      <div className="fixed inset-0 -z-10" onClick={onClose} aria-hidden="true" />
+      <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
       {/* Search Palette Container */}
-      <div className="bg-white rounded-3xl shadow-2xl border border-stone-200/90 w-full max-w-3xl overflow-hidden flex flex-col max-h-[85vh] animate-in zoom-in-95 duration-200">
+      <div className="relative z-10 bg-white rounded-2xl shadow-2xl border border-stone-200/90 w-full max-w-2xl overflow-hidden flex flex-col max-h-[80vh] animate-in zoom-in-95 duration-200">
         {/* Top Search Input Bar */}
         <div className="p-4 sm:p-5 border-b border-stone-200 bg-stone-50/50 flex items-center gap-3">
           <div className="relative flex-1 flex items-center">
@@ -590,6 +603,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
