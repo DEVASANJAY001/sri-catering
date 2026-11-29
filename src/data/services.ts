@@ -6,8 +6,8 @@ export const CATERING_SERVICES: CateringServiceItem[] = [
     slug: 'a-to-z-wedding-service',
     title: 'A To Z Wedding Service',
     tamilTitle: 'முழுமையான ஏ டு இசட் திருமண சேவை',
-    shortDescription: 'We handle every detail of your wedding, ensuring a seamless, memorable, and joyous celebration.',
-    fullDescription: 'At SRI Wedding Caterers, we offer a complete range of wedding and event services designed to make your special day truly unforgettable. From initial muhurtham planning, traditional banana leaf feasts, and live counters to stage floral decoration, Chenda Melam, bridal styling, photography, and hospitality management.',
+    shortDescription: 'Complete end-to-end wedding management in Chennai: traditional feasts, stage mandapam decor, photography, and hospitality.',
+    fullDescription: 'Sri Caterers takes full personal responsibility for your wedding day from dawn Muhurtham to reception night. We coordinate everything: fresh banana-leaf cooking, floral mandapam setup, welcome girls, Chenda Melam, live dessert counters, and disciplined dining service so families can relax and enjoy the celebration.',
     imageSrc: '/assets/images/services/atoz-wedding-service.jpg',
     menuCardImageSrc: '/assets/images/WhatsApp Image 2026-10-11 at 1.23.00 PM (1).jpeg',
     menuCardImages: [

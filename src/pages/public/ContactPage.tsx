@@ -271,7 +271,7 @@ export const ContactPage: React.FC = () => {
       </div>
 
       {/* Online Quick Enquiry Section */}
-      <div className="bg-gradient-to-br from-stone-900 to-stone-950 rounded-3xl p-6 sm:p-10 border border-amber-500/30 text-white shadow-2xl relative overflow-hidden">
+      <div className="bg-gradient-to-br from-stone-900 to-stone-950 rounded-2xl p-6 sm:p-10 border border-gold/30 text-white shadow-xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-maroon-900/20 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-3xl mx-auto space-y-8 relative z-10">
           <div className="text-center space-y-2">

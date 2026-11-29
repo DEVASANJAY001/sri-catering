@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Sparkles,
 } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 import { MEDIA_ASSETS, MediaAsset } from '../../config/assets';
@@ -97,9 +98,10 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-2xl lg:max-w-2xl xl:max-w-3xl space-y-4 sm:space-y-6 text-center lg:text-left py-2 sm:py-6 lg:py-8">
             {/* Top Emblem / Quality Badge */}
-            <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-maroon-900/90 border border-gold/40 text-[11px] sm:text-xs text-amber-200 backdrop-blur-sm shadow-sm">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-maroon-900/90 border border-gold/40 text-[11px] sm:text-xs text-amber-200 backdrop-blur-sm shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-gold shrink-0" />
               <span className="font-semibold tracking-wide">
-                One Among the Best Catering &amp; Events
+                Sri Caterers Chennai • Villivakkam &amp; Perambur
               </span>
             </div>
 
@@ -183,13 +185,13 @@ export const HomePage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <Badge variant="maroon" size="sm">
-            Our Services
+            Catering &amp; Event Management
           </Badge>
           <h2 className="font-serif text-xl sm:text-3xl md:text-4xl font-extrabold text-maroon-950">
-            Expertly Crafted Services for Memorable Events
+            Wedding Banquets, Mandapam Service &amp; Live Stalls
           </h2>
           <p className="text-xs sm:text-sm text-stone-600">
-            SRI Wedding Caterers, we offer a complete range of wedding and event services designed to make your special day truly unforgettable.
+            Fresh, hot meals prepared with pure ghee and cold-pressed oil, served with authentic Tamil virundhombal across Chennai and destination venues.
           </p>
           <KolamDivider theme="gold" className="my-2" />
         </div>
@@ -325,13 +327,13 @@ export const HomePage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <Badge variant="leaf" size="sm">
-            Live Action &amp; Atmosphere
+            Live Kitchen Moments
           </Badge>
           <h2 className="font-serif text-xl sm:text-3xl md:text-4xl font-extrabold text-maroon-950">
-            Food Preparation &amp; Live Service
+            Real Kitchen Preparation &amp; Dining Service
           </h2>
           <p className="text-xs sm:text-sm text-stone-600">
-            Real event clips demonstrating authentic slow wood-fire cooking and live food stalls.
+            Watch our chefs slow-cooking wood-fire dum biryani and our uniformed service boys setting up live feast counters.
           </p>
           <KolamDivider theme="leaf" className="my-2" />
         </div>
@@ -358,57 +360,55 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 6. Event Types Served (Easy Learning & Simple Cultural Guide) */}
-      <section className="bg-maroon-950 text-white py-10 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-[10px] sm:text-xs font-bold text-gold uppercase tracking-wider">
-              Ceremonies &amp; Gatherings
-            </span>
-            <h2 className="font-serif text-xl sm:text-3xl md:text-4xl font-extrabold text-white">
-              Events We Cater
-            </h2>
-            <p className="text-xs sm:text-sm text-stone-300">
-              Easy guide to traditional menus and services we offer for every Tamil celebration.
-            </p>
-            <KolamDivider theme="gold" className="my-2" />
-          </div>
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <Badge variant="maroon" size="sm">
+            Ceremonies &amp; Celebrations
+          </Badge>
+          <h2 className="font-serif text-xl sm:text-3xl md:text-4xl font-extrabold text-maroon-950">
+            Catering for Every Auspicious Occasion
+          </h2>
+          <p className="text-xs sm:text-sm text-stone-600">
+            Tailored leaf-meal spreads, tiffin combos, and live counter setups planned for traditional Tamil ceremonies.
+          </p>
+          <KolamDivider theme="gold" className="my-2" />
+        </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4 mt-6 sm:mt-10">
-            {siteConfig.eventTypes.map((evt) => (
-              <Link
-                key={evt.id}
-                to={`/enquiry?eventType=${encodeURIComponent(evt.name)}`}
-                className="p-2.5 sm:p-4 rounded-xl bg-maroon-900/70 border border-gold/25 hover:border-gold hover:bg-maroon-900 transition-all group flex flex-col justify-between text-left"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-tamil text-amber-300 text-[11px] sm:text-xs font-semibold">
-                      {evt.tamil}
-                    </span>
-                    <span className="text-[9px] text-gold/70 uppercase font-bold tracking-wider hidden sm:inline">
-                      Catering
-                    </span>
-                  </div>
-                  <h4 className="font-serif font-bold text-xs sm:text-sm text-white mt-1 group-hover:text-amber-200 transition-colors">
-                    {evt.name}
-                  </h4>
-                  <p className="text-[10px] sm:text-xs text-stone-300 mt-1 leading-snug line-clamp-2">
-                    {evt.shortDesc}
-                  </p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mt-6 sm:mt-10">
+          {siteConfig.eventTypes.map((evt) => (
+            <Link
+              key={evt.id}
+              to={`/enquiry?eventType=${encodeURIComponent(evt.name)}`}
+              className="p-3.5 sm:p-4 rounded-2xl bg-white border border-stone-200/90 hover:border-gold hover:shadow-md transition-all group flex flex-col justify-between text-left shadow-2xs"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="font-tamil text-maroon-800 text-[11px] sm:text-xs font-bold">
+                    {evt.tamil}
+                  </span>
+                  <span className="text-[9px] text-stone-400 uppercase font-bold tracking-wider hidden sm:inline">
+                    Tamil Feast
+                  </span>
                 </div>
-                <div className="mt-2.5 pt-1.5 border-t border-maroon-800/80 flex items-center justify-between text-[9px] sm:text-[10px] text-amber-300/90 font-medium">
-                  <span>Enquire Now</span>
-                  <span className="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
-                </div>
-              </Link>
-            ))}
-          </div>
+                <h4 className="font-serif font-bold text-xs sm:text-sm text-stone-900 mt-1.5 group-hover:text-maroon-800 transition-colors">
+                  {evt.name}
+                </h4>
+                <p className="text-[11px] sm:text-xs text-stone-600 mt-1 leading-snug line-clamp-2">
+                  {evt.shortDesc}
+                </p>
+              </div>
+              <div className="mt-3 pt-2 border-t border-stone-100 flex items-center justify-between text-[10px] text-maroon-800 font-bold">
+                <span>View Menu &amp; Book</span>
+                <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
       {/* 7. Why Choose Sri Caterers */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-10 border border-stone-200 shadow-md">
+        <div className="bg-white rounded-2xl p-6 sm:p-10 border border-stone-200/90 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             <div className="lg:col-span-6 space-y-4 sm:space-y-6">
               <Badge variant="maroon" size="sm">
@@ -484,7 +484,7 @@ export const HomePage: React.FC = () => {
 
       {/* 9. Final Enquiry CTA Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-r from-maroon-900 via-maroon-950 to-stone-900 text-white p-6 sm:p-10 border border-gold/40 shadow-xl">
+        <div className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-maroon-900 via-maroon-950 to-stone-900 text-white p-6 sm:p-10 border border-gold/40 shadow-lg">
           <div className="relative z-10 max-w-3xl space-y-3 sm:space-y-4">
             <span className="text-[10px] sm:text-xs font-bold text-amber-300 uppercase tracking-widest">
               Book Your Date in Advance

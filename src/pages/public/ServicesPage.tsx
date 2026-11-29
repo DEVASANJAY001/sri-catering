@@ -122,15 +122,15 @@ export const ServicesPage: React.FC = () => {
       />
 
       {/* 1. Page Header Banner */}
-      <div className="text-center max-w-3xl mx-auto space-y-4">
+      <div className="text-center max-w-3xl mx-auto space-y-3">
         <Badge variant="maroon" size="md">
           Our Services
         </Badge>
         <h1 className="font-serif text-3xl sm:text-5xl font-black text-maroon-950">
-          Expertly Crafted Services for Memorable Events
+          Catering &amp; Event Management Services
         </h1>
         <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
-          SRI Wedding Caterers, we offer a complete range of wedding and event services designed to make your special day truly unforgettable.
+          From traditional Muhurtham banana-leaf banquets and slow-cooked wood-fire biryani to live street snack stalls, floral stage mandapams, and uniformed hospitality.
         </p>
         <KolamDivider theme="gold" />
       </div>

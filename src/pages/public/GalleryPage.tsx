@@ -78,7 +78,7 @@ export const GalleryPage: React.FC = () => {
       </div>
 
       {/* 4. Social Instagram Connect Card with QR Code */}
-      <section className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl p-8 sm:p-12 border border-amber-200 shadow-sm">
+      <section className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 sm:p-10 border border-amber-200/80 shadow-sm">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-8 space-y-4">
             <Badge variant="turmeric" size="md">

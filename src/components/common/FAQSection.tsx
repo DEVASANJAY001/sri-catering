@@ -91,7 +91,7 @@ export const FAQSection: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="bg-white rounded-xl sm:rounded-2xl border border-stone-200 overflow-hidden shadow-xs transition-all"
+                className="bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-2xs transition-all"
               >
                 <button
                   type="button"

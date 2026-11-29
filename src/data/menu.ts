@@ -494,7 +494,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietaryNorm: 'halal-non-veg',
     servingNorm: 'buffet',
     isChefSpecial: true,
-    packageAssociation: ['Reception Services', 'Bespoke Non-Veg Feasts']
+    packageAssociation: ['Reception Services', 'Non-Veg Wedding Banquets']
   },
   {
     id: 'm-21',
@@ -555,7 +555,7 @@ export const MENU_ITEMS: MenuItem[] = [
     servingNorm: 'banana-leaf',
     isPopular: true,
     isChefSpecial: true,
-    packageAssociation: ['Muhurtham Banana Leaf Feast', 'Bespoke Wedding']
+    packageAssociation: ['Muhurtham Banana Leaf Feast', 'Grand Wedding Banquet']
   },
   {
     id: 'm-12',

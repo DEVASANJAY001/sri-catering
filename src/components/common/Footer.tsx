@@ -56,7 +56,7 @@ export const Footer: React.FC = () => {
             </div>
 
             <p className="text-sm text-stone-400 leading-relaxed">
-              Authentic Tamil Nadu culinary heritage curated with love, traditional firewood preparation, purest ingredients, and unmatched South Indian hospitality.
+              Authentic Tamil wedding feasts and wood-fire dum biryani prepared fresh for celebrations in Chennai and across Tamil Nadu. Dedicated to purity, hygiene, and traditional hospitality.
             </p>
 
             <div className="pt-2">

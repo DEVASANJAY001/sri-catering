@@ -9,7 +9,7 @@ interface ServiceCardProps {
 
 export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
   return (
-    <div className="group bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col h-full">
+    <div className="group bg-white rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col h-full">
       {/* Visual Image - Tall portrait 3:4 ratio for bigger card & full image view */}
       <Link
         to={`/services/${service.slug}`}

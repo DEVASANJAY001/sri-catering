@@ -825,15 +825,15 @@ export const MenuPage: React.FC = () => {
       </section>
 
       {/* 4. Bottom Menu Consultation CTA */}
-      <section id="custom-quote" className="bg-maroon-950 text-white rounded-3xl p-8 sm:p-12 text-center border border-gold/40 shadow-xl space-y-4">
+      <section id="custom-quote" className="bg-maroon-950 text-white rounded-2xl p-6 sm:p-10 text-center border border-gold/40 shadow-lg space-y-3 sm:space-y-4">
         <Badge variant="turmeric" size="sm">
-          Tailored Hospitality
+          Custom Event Menus
         </Badge>
         <h2 className="font-serif text-2xl sm:text-3xl font-bold">
-          Want a Custom Menu Tailored for Your Guests?
+          Looking for a Custom Menu or Mixed Veg &amp; Non-Veg Setup?
         </h2>
         <p className="text-xs sm:text-sm text-stone-300 max-w-2xl mx-auto leading-relaxed">
-          We curate custom menus blending South Indian, North Indian, and Live Street food counters suited for all ages.
+          Whether you need separate pure-veg cooking, live Chettinad dosa stations, or dessert counters, our chefs will prepare a transparent leaf-by-leaf quotation for your function.
         </p>
         <div className="pt-2">
           <Link
