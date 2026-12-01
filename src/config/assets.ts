@@ -82,16 +82,16 @@ export const MEDIA_ASSETS: {
     {
       id: 'img-complimentary-offers',
       type: 'image',
-      src: '/assets/images/complimentary-event-offers.jpeg',
+      src: '/assets/images/complimentary-event-offers.png',
       images: [
+        '/assets/images/complimentary-event-offers.png',
         '/assets/images/complimentary-event-offers.jpeg',
-        '/assets/images/WhatsApp Image 2026-11-29 at 9.32.20 AM.jpeg',
         '/assets/images/WhatsApp Image 2026-11-29 at 9.32.20 AM (2).jpeg',
       ],
       title: 'Complimentary Event Offers (100 to 800+ Members)',
-      description: 'Tiered complimentary live stalls: Ice Cream Scoops, Welcome Drinks Bar, Pop Corn & Cotton Candy, and Fresh Fruits & Beeda Counter.',
+      description: 'Make Your Event More Special with Our Complimentary Offers (எல்லோர்க்கும் எல்லாம்): Ice Cream Scoops (Upto 100), Welcome Drinks (Upto 300), Pop Corn & Cotton Candy (Upto 500), and Fruits & Beeda (Upto 800).',
       category: 'package',
-      tags: ['Complimentary Offers', 'Ice Cream', 'Welcome Drinks', 'Popcorn', 'Cotton Candy', 'Live Stalls'],
+      tags: ['Complimentary Offers', 'Ice Cream Scoops', 'Welcome Drinks', 'Popcorn', 'Cotton Candy', 'Fruits & Beeda', 'Live Stalls'],
       aspectRatio: '2/3',
     },
     {

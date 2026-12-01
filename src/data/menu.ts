@@ -13,10 +13,10 @@ export interface ComplimentaryOfferTier {
 
 export const COMPLIMENTARY_OFFERS = {
   header: 'Make Your Event More Special with Our Complimentary Offers',
-  tamilHeader: 'எங்கள் பிரத்யேக இலவச சலுகைகளுடன் உங்கள் நிகழ்வை மேலும் சிறப்பாக்குங்கள்',
+  tamilHeader: 'எல்லோர்க்கும் எல்லாம் — உங்கள் நிகழ்வை மேலும் சிறப்பாக்கும் இலவச சலுகைகள்',
   subheading: 'Premium Catering • Professional Service • Memorable Celebrations',
   tagline: "Let's Make Your Celebration Unforgettable",
-  flyerImageSrc: '/assets/images/complimentary-event-offers.jpeg',
+  flyerImageSrc: '/assets/images/complimentary-event-offers.png',
   tiers: [
     {
       memberLimit: 100,
