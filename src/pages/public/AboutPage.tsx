@@ -12,7 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
-import { MEDIA_ASSETS } from '../../config/assets';
+import { MEDIA_ASSETS, getMediaImageSrc } from '../../config/assets';
 import { KolamDivider } from '../../components/common/KolamDivider';
 import { Badge } from '../../components/common/Badge';
 import { SEO } from '../../components/common/SEO';
@@ -185,7 +185,7 @@ export const AboutPage: React.FC = () => {
             <div className="lg:col-span-6">
               <div className="rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
                 <img
-                  src={MEDIA_ASSETS.images[3].src}
+                  src={getMediaImageSrc('img-chicken-biryani-pkg', 3)}
                   alt="Sri Caterers Authentic Food Standard"
                   className="w-full h-full object-cover"
                 />

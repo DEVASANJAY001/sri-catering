@@ -278,3 +278,13 @@ export const MEDIA_ASSETS: {
     },
   ],
 };
+
+/**
+ * Resolves a media image URL by stable asset ID so inserting or reordering
+ * items in MEDIA_ASSETS.images never breaks page references.
+ */
+export function getMediaImageSrc(id: string, fallbackIndex = 0): string {
+  const matched = MEDIA_ASSETS.images.find((img) => img.id === id);
+  if (matched) return matched.src;
+  return MEDIA_ASSETS.images[fallbackIndex]?.src ?? MEDIA_ASSETS.logo;
+}

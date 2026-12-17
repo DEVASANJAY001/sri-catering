@@ -25,6 +25,7 @@ import { enquirySchema, EnquiryFormValues } from '../../schemas/enquirySchema';
 import { enquiryService } from '../../services/enquiries';
 import { siteConfig } from '../../config/siteConfig';
 import { CATERING_SERVICES } from '../../data/services';
+import { MENU_PACKAGES } from '../../data/menu';
 import { Enquiry } from '../../types/enquiry';
 import { KolamDivider } from '../../components/common/KolamDivider';
 import { Badge } from '../../components/common/Badge';
@@ -43,11 +44,52 @@ export const EnquiryPage: React.FC = () => {
   // Honeypot spam defense
   const [honeypot, setHoneypot] = useState('');
 
-  // Expandable more info section (Date, guests, location, menu)
-  const [showMoreInfo, setShowMoreInfo] = useState(false);
+  const rawServiceParam = searchParams.get('service') || '';
+  const rawPackageParam = searchParams.get('package') || '';
+  const rawEventTypeParam = searchParams.get('eventType') || '';
 
-  const prefilledService = searchParams.get('service') || '';
-  const prefilledEventType = searchParams.get('eventType') || '';
+  const resolvePrefilledService = (serviceParam: string, packageParam: string): string => {
+    const candidate = serviceParam.trim();
+    if (candidate) {
+      const matchedService = CATERING_SERVICES.find(
+        (s) => s.title.toLowerCase() === candidate.toLowerCase() || s.slug.toLowerCase() === candidate.toLowerCase()
+      );
+      return matchedService ? matchedService.title : candidate;
+    }
+
+    const pkg = packageParam.trim();
+    if (!pkg) return '';
+    if (pkg.toLowerCase() === 'complimentary-offers') {
+      return 'Complimentary Event Offers (100 - 800+ Members)';
+    }
+    const matchedPkg = MENU_PACKAGES.find(
+      (p) => p.id.toLowerCase() === pkg.toLowerCase() || p.name.toLowerCase() === pkg.toLowerCase()
+    );
+    return matchedPkg ? matchedPkg.name : pkg;
+  };
+
+  const resolvePrefilledEventType = (eventTypeParam: string): string => {
+    const candidate = eventTypeParam.trim();
+    if (!candidate) return '';
+    const matched = siteConfig.eventTypes.find(
+      (e) => e.name.toLowerCase() === candidate.toLowerCase() || e.id.toLowerCase() === candidate.toLowerCase()
+    );
+    return matched ? matched.name : candidate;
+  };
+
+  const prefilledService = resolvePrefilledService(rawServiceParam, rawPackageParam);
+  const prefilledEventType = resolvePrefilledEventType(rawEventTypeParam);
+
+  // Track whether prefilled service is a custom package/dish/offer outside the 11 CATERING_SERVICES
+  const isCustomPrefilledService = Boolean(
+    prefilledService && !CATERING_SERVICES.some((s) => s.title === prefilledService)
+  );
+  const isCustomPrefilledEventType = Boolean(
+    prefilledEventType && !siteConfig.eventTypes.some((e) => e.name === prefilledEventType)
+  );
+
+  // Expandable more info section (Date, guests, location, menu)
+  const [showMoreInfo, setShowMoreInfo] = useState(Boolean(prefilledEventType));
 
   const {
     register,
@@ -72,9 +114,15 @@ export const EnquiryPage: React.FC = () => {
     },
   });
 
+  const selectedCateringService = watch('cateringService');
+  const selectedEventType = watch('eventType');
+
   useEffect(() => {
     if (prefilledService) setValue('cateringService', prefilledService);
-    if (prefilledEventType) setValue('eventType', prefilledEventType);
+    if (prefilledEventType) {
+      setValue('eventType', prefilledEventType);
+      setShowMoreInfo(true);
+    }
   }, [prefilledService, prefilledEventType, setValue]);
 
   // Minimum date today formatted for datepicker
@@ -318,6 +366,31 @@ export const EnquiryPage: React.FC = () => {
               </span>
             </div>
 
+            {/* Active Pre-Selected Package / Service / Event Banner */}
+            {(selectedCateringService || selectedEventType) && (
+              <div className="bg-maroon-50/80 border border-maroon-200 rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-maroon-950">
+                <div className="flex items-center gap-2 min-w-0">
+                  <CheckCircle2 className="w-4 h-4 text-maroon-800 shrink-0" />
+                  <span className="truncate">
+                    <strong>Selected:</strong>{' '}
+                    {[selectedCateringService, selectedEventType].filter(Boolean).join(' • ')}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setValue('cateringService', '');
+                    setValue('eventType', '');
+                  }}
+                  className="text-maroon-700 hover:text-maroon-950 font-semibold shrink-0 inline-flex items-center gap-1 cursor-pointer"
+                  aria-label="Clear selected package or event"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>Clear</span>
+                </button>
+              </div>
+            )}
+
             {/* Section 1: Customer Contact Info */}
             <div className="space-y-4">
               <div className="flex items-center space-x-2 border-b border-stone-200 pb-2">
@@ -478,6 +551,9 @@ export const EnquiryPage: React.FC = () => {
                           }`}
                         >
                           <option value="">Any / General Event</option>
+                          {isCustomPrefilledEventType && (
+                            <option value={prefilledEventType}>{prefilledEventType}</option>
+                          )}
                           {siteConfig.eventTypes.map((evt) => (
                             <option key={evt.id} value={evt.name}>
                               {evt.name}
@@ -634,6 +710,9 @@ export const EnquiryPage: React.FC = () => {
                           className="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-maroon-800 bg-white"
                         >
                           <option value="">Any / General Consultation</option>
+                          {isCustomPrefilledService && (
+                            <option value={prefilledService}>{prefilledService}</option>
+                          )}
                           {CATERING_SERVICES.map((s) => (
                             <option key={s.id} value={s.title}>
                               {s.title}

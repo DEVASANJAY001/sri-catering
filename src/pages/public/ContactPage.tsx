@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { InstagramIcon } from '../../components/common/InstagramIcon';
 import { siteConfig } from '../../config/siteConfig';
-import { MEDIA_ASSETS } from '../../config/assets';
+import { getMediaImageSrc } from '../../config/assets';
 import { KolamDivider } from '../../components/common/KolamDivider';
 import { Badge } from '../../components/common/Badge';
 import { SEO } from '../../components/common/SEO';
@@ -260,7 +260,7 @@ export const ContactPage: React.FC = () => {
           <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-4 sm:p-6 border border-amber-200 shadow-sm flex flex-col sm:flex-row items-center sm:items-start space-y-3 sm:space-y-0 sm:space-x-5 text-center sm:text-left">
             <div className="bg-white p-2 rounded-xl border border-amber-200 shadow-sm shrink-0">
               <img
-                src={MEDIA_ASSETS.images[8].src}
+                src={getMediaImageSrc('img-instagram-qr')}
                 alt="Instagram QR"
                 className="w-20 h-20 sm:w-24 sm:h-24 object-contain"
               />

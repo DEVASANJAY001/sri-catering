@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import type { IncomingMessage, ServerResponse } from 'http'
-import { handleCreateEnquiry, handleGetEnquiries } from './src/server/enquiryBackend.ts'
+import { handleCreateEnquiry, handleGetEnquiries, HttpError } from './src/server/enquiryBackend.ts'
 
 function backendApiPlugin(): Plugin {
   const handler = async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
@@ -42,13 +42,13 @@ function backendApiPlugin(): Plugin {
 
     if (url === '/api/enquiries' && req.method === 'GET') {
       try {
-        const result = await handleGetEnquiries();
+        const result = await handleGetEnquiries(req.headers.authorization);
         res.setHeader('Content-Type', 'application/json');
         res.statusCode = 200;
         res.end(JSON.stringify(result));
       } catch (err: any) {
         res.setHeader('Content-Type', 'application/json');
-        res.statusCode = 500;
+        res.statusCode = err instanceof HttpError ? err.statusCode : 500;
         res.end(JSON.stringify({ error: err.message || 'Failed to fetch enquiries' }));
       }
       return;

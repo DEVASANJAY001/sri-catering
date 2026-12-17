@@ -99,27 +99,6 @@ const FLYER_ITEMS: FlyerCardItem[] = [
     whatsappText:
       'Hello Sri Caterers, I would like to know how to claim your Complimentary Event Offers (Ice cream scoops, Welcome drinks, Pop corn & Cotton candy, Fruits & Beeda) for my function.',
   },
-  {
-    id: 'flyer-complimentary-v1',
-    title: 'Celebration Privileges & Stalls',
-    tamilTitle: 'எல்லோர்க்கும் எல்லாம் - பிரத்யேக விழா உபசரிப்பு',
-    badgeType: 'leaf',
-    priceTag: 'Free Event Privilege',
-    imageSrc: '/assets/images/WhatsApp Image 2026-11-29 at 9.32.20 AM (2).jpeg',
-    alt: 'Sri Caterers Celebration Privileges & Live Stalls Flyer',
-    description: 'Complete royal event management perks designed to give your guests an unforgettable dining and carnival experience.',
-    items: [
-      'Live Ice Cream Scoops Station',
-      'Fresh Mocktail Welcome Drinks',
-      'Hot Butter Popcorn & Fluffy Cotton Candy',
-      'Premium Fruit Counter & Sweet Beeda',
-      'Full Banana Leaf Table Setting & Clean-up',
-      'Courteous Uniformed Service Boys',
-    ],
-    enquiryParam: 'complimentary-offers',
-    whatsappText:
-      'Hello Sri Caterers, I would like to enquire about your Celebration Event Privileges and Live Stalls.',
-  },
 ];
 
 export const ComplimentaryOffersSection: React.FC<ComplimentaryOffersSectionProps> = ({
@@ -163,8 +142,8 @@ export const ComplimentaryOffersSection: React.FC<ComplimentaryOffersSectionProp
         </p>
       </div>
 
-      {/* Single Row of 4 Image Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      {/* Single Row of 3 Image Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {FLYER_ITEMS.map((flyer) => (
           <div
             key={flyer.id}

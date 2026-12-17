@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { handleCreateEnquiry, handleGetEnquiries } from '../src/server/enquiryBackend';
+import { handleCreateEnquiry, handleGetEnquiries, HttpError } from '../src/server/enquiryBackend';
 
 export default async function handler(req: IncomingMessage & { body?: any; query?: any; method?: string }, res: ServerResponse) {
   // CORS Headers
@@ -50,7 +50,7 @@ export default async function handler(req: IncomingMessage & { body?: any; query
     }
 
     if (req.method === 'GET') {
-      const result = await handleGetEnquiries();
+      const result = await handleGetEnquiries(req.headers.authorization);
       res.statusCode = 200;
       res.setHeader('Content-Type', 'application/json');
       res.end(JSON.stringify(result));
@@ -62,7 +62,7 @@ export default async function handler(req: IncomingMessage & { body?: any; query
     res.end(JSON.stringify({ error: 'Method not allowed' }));
   } catch (err: any) {
     console.error('API Error:', err);
-    res.statusCode = 400;
+    res.statusCode = err instanceof HttpError ? err.statusCode : 400;
     res.setHeader('Content-Type', 'application/json');
     res.end(JSON.stringify({ error: err.message || 'Server error' }));
   }

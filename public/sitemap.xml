@@ -22,6 +22,22 @@
     <priority>0.9</priority>
   </url>
 
+  <!-- 2a. A to Z Wedding Service -->
+  <url>
+    <loc>https://sricaterers.in/services/a-to-z-wedding-service</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 2b. AC Wedding Hall -->
+  <url>
+    <loc>https://sricaterers.in/services/ac-wedding-hall</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
   <!-- 3. Tamil Wedding Catering -->
   <url>
     <loc>https://sricaterers.in/services/tamil-wedding-catering</loc>

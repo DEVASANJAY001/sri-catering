@@ -14,7 +14,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
-import { MEDIA_ASSETS, MediaAsset } from '../../config/assets';
+import { MEDIA_ASSETS, MediaAsset, getMediaImageSrc } from '../../config/assets';
 import { CATERING_SERVICES } from '../../data/services';
 import { MENU_PACKAGES } from '../../data/menu';
 import { KolamDivider } from '../../components/common/KolamDivider';
@@ -469,7 +469,7 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-6 mt-4 lg:mt-0">
               <div className="rounded-xl sm:rounded-2xl overflow-hidden border border-stone-200 shadow-sm max-w-sm sm:max-w-md mx-auto">
                 <img
-                  src={MEDIA_ASSETS.images[2].src}
+                  src={getMediaImageSrc('img-mutton-biryani-pkg', 2)}
                   alt="Sri Caterers Promise and Highlights"
                   className="w-full h-auto object-cover"
                 />

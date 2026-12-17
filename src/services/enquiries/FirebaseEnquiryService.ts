@@ -9,7 +9,7 @@ import {
   onSnapshot,
   serverTimestamp,
 } from 'firebase/firestore';
-import { db } from '../../config/firebase';
+import { auth, db } from '../../config/firebase';
 import { DashboardStats, EnquiryService } from './EnquiryService';
 import {
   CustomerEnquiryInput,
@@ -191,19 +191,20 @@ export class FirebaseEnquiryService implements EnquiryService {
       console.warn('[EnquiryService] Backend API call notice (falling back to direct Firestore SDK):', apiErr);
     }
 
-    // 2. Direct Firestore Client SDK Persist (Guarantees persistence even if API proxy bypassed)
-    try {
-      const firestorePayload = cleanFirestoreData({
-        ...newEnquiry,
-        serverCreatedAt: serverTimestamp(),
-        serverUpdatedAt: serverTimestamp(),
-      });
+    // 2. Direct Firestore Client SDK Fallback (when API endpoint is unavailable)
+    if (!backendSuccess) {
+      try {
+        const firestorePayload = cleanFirestoreData({
+          ...newEnquiry,
+          serverCreatedAt: serverTimestamp(),
+          serverUpdatedAt: serverTimestamp(),
+        });
 
-      await setDoc(doc(db, 'enquiries', newEnquiry.id), firestorePayload);
-      console.log('[EnquiryService] Direct Firestore SDK successfully persisted enquiry:', newEnquiry.id);
-      backendSuccess = true;
-    } catch (firestoreErr) {
-      console.warn('[EnquiryService] Direct Firestore write notice:', firestoreErr);
+        await setDoc(doc(db, 'enquiries', newEnquiry.id), firestorePayload);
+        console.log('[EnquiryService] Direct Firestore SDK successfully persisted enquiry:', newEnquiry.id);
+      } catch (firestoreErr) {
+        console.warn('[EnquiryService] Direct Firestore write notice:', firestoreErr);
+      }
     }
 
     // 3. Update local cache immediately for instant UI responsiveness
@@ -247,9 +248,12 @@ export class FirebaseEnquiryService implements EnquiryService {
       }
     } catch (err) {
       console.warn('Firestore direct fetch notice, attempting Backend API endpoint:', err);
-      // 2. Fallback to Backend API endpoint
+      // 2. Fallback to Backend API endpoint (requires authenticated admin token)
       try {
-        const res = await fetch('/api/enquiries');
+        const idToken = await auth.currentUser?.getIdToken();
+        const res = await fetch('/api/enquiries', {
+          headers: idToken ? { Authorization: `Bearer ${idToken}` } : undefined,
+        });
         if (res.ok) {
           const json = await res.json();
           if (json.success && Array.isArray(json.enquiries)) {

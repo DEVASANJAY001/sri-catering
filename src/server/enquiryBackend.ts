@@ -9,37 +9,56 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import {
   getFirestore,
-  collection,
   doc,
   setDoc,
-  getDocs,
   serverTimestamp,
 } from 'firebase/firestore';
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCgXnOMCUgB3ueZ4-2r7wkFiViedT1ggnU",
-  authDomain: "sricatering-64043.firebaseapp.com",
-  projectId: "sricatering-64043",
-  storageBucket: "sricatering-64043.firebasestorage.app",
-  messagingSenderId: "457075611743",
-  appId: "1:457075611743:web:faf919e03830b2f352a3ea",
-  measurementId: "G-78NNKP42D9"
-};
+const serverEnv =
+  (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
 
-import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
+const firebaseConfig = {
+  apiKey: serverEnv.VITE_FIREBASE_API_KEY || "AIzaSyCgXnOMCUgB3ueZ4-2r7wkFiViedT1ggnU",
+  authDomain: serverEnv.VITE_FIREBASE_AUTH_DOMAIN || "sricatering-64043.firebaseapp.com",
+  projectId: serverEnv.VITE_FIREBASE_PROJECT_ID || "sricatering-64043",
+  storageBucket: serverEnv.VITE_FIREBASE_STORAGE_BUCKET || "sricatering-64043.firebasestorage.app",
+  messagingSenderId: serverEnv.VITE_FIREBASE_MESSAGING_SENDER_ID || "457075611743",
+  appId: serverEnv.VITE_FIREBASE_APP_ID || "1:457075611743:web:faf919e03830b2f352a3ea",
+  measurementId: serverEnv.VITE_FIREBASE_MEASUREMENT_ID || "G-78NNKP42D9"
+};
 
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const auth = getAuth(app);
 
-async function ensureAdminAuth() {
-  if (!auth.currentUser) {
-    try {
-      await signInWithEmailAndPassword(auth, 'admin@sricatering.com', 'admin123');
-    } catch (e: any) {
-      console.warn('Backend admin auth notice:', e.message);
-    }
+export class HttpError extends Error {
+  statusCode: number;
+  constructor(statusCode: number, message: string) {
+    super(message);
+    this.statusCode = statusCode;
   }
+}
+
+function fromFirestoreValue(val: any): any {
+  if (!val || typeof val !== 'object') return undefined;
+  if ('stringValue' in val) return val.stringValue;
+  if ('integerValue' in val) return Number(val.integerValue);
+  if ('doubleValue' in val) return Number(val.doubleValue);
+  if ('booleanValue' in val) return Boolean(val.booleanValue);
+  if ('timestampValue' in val) return val.timestampValue;
+  if ('nullValue' in val) return null;
+  if ('arrayValue' in val) {
+    const values = val.arrayValue?.values;
+    return Array.isArray(values) ? values.map(fromFirestoreValue) : [];
+  }
+  if ('mapValue' in val) {
+    const fields = val.mapValue?.fields || {};
+    const out: Record<string, any> = {};
+    for (const [k, v] of Object.entries(fields)) {
+      out[k] = fromFirestoreValue(v);
+    }
+    return out;
+  }
+  return undefined;
 }
 
 export function cleanFirestoreData<T extends Record<string, any>>(obj: T): Partial<T> {
@@ -148,16 +167,38 @@ export async function handleCreateEnquiry(payload: BackendEnquiryPayload) {
   };
 }
 
-export async function handleGetEnquiries() {
-  await ensureAdminAuth();
-  const snapshot = await getDocs(collection(db, 'enquiries'));
-  const list: any[] = [];
-  snapshot.forEach((d) => {
-    const data = d.data();
-    list.push({
+export async function handleGetEnquiries(authorizationHeader?: string) {
+  const tokenMatch = authorizationHeader?.match(/^Bearer\s+(.+)$/i);
+  const idToken = tokenMatch?.[1]?.trim();
+
+  if (!idToken) {
+    throw new HttpError(401, 'Authentication required to access enquiries.');
+  }
+
+  const endpoint = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/enquiries?pageSize=200`;
+  const response = await fetch(endpoint, {
+    headers: {
+      Authorization: `Bearer ${idToken}`,
+    },
+  });
+
+  if (response.status === 401 || response.status === 403) {
+    throw new HttpError(response.status, 'Unauthorized to access enquiries.');
+  }
+  if (!response.ok) {
+    throw new HttpError(502, `Firestore REST request failed (${response.status}).`);
+  }
+
+  const payload = (await response.json()) as { documents?: Array<{ name: string; fields?: Record<string, any> }> };
+  const docs = Array.isArray(payload.documents) ? payload.documents : [];
+
+  const list = docs.map((d) => {
+    const docId = d.name.split('/').pop() || '';
+    const data = fromFirestoreValue({ mapValue: { fields: d.fields || {} } }) || {};
+    return {
       ...data,
-      id: data.id || d.id,
-    });
+      id: data.id || docId,
+    };
   });
 
   list.sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
