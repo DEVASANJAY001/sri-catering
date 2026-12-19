@@ -225,6 +225,10 @@ export const CATERING_SERVICES: CateringServiceItem[] = [
     fullDescription: 'Need packed meal parcels delivered on time across Chennai? Or looking to add exciting live food stalls to your existing venue? We offer hot packed lunch/dinner boxes and individual live food stalls with professional equipment and attendants.',
     imageSrc: '/assets/images/services/bulk-stalls-catering.jpg',
     menuCardImageSrc: '/assets/images/WhatsApp Image 2026-10-16 at 8.07.41 PM (1).jpeg',
+    menuCardImages: [
+      '/assets/images/WhatsApp Image 2026-10-16 at 8.07.41 PM (1).jpeg',
+      '/assets/images/complimentary-event-offers.png',
+    ],
     eventTypesSupported: ['Film Shoot Catering', 'Tour Groups & Pilgrimages', 'Exhibitions & Carnivals'],
     mealStyles: ['Hygienic Thermal Packed Boxes', 'Stand-alone Food Stalls'],
     guestCountRange: '50 to 5,000 Parcels',

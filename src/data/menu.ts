@@ -244,6 +244,10 @@ export const MENU_PACKAGES: MenuPackage[] = [
     ],
     imageSrc: '/assets/images/packages/pkg-reception-live-stalls.jpg',
     flyerImageSrc: '/assets/images/WhatsApp Image 2026-10-16 at 8.07.40 PM.jpeg',
+    flyerImages: [
+      '/assets/images/WhatsApp Image 2026-10-16 at 8.07.40 PM.jpeg',
+      '/assets/images/complimentary-event-offers.png',
+    ],
     badge: '13 Live Stalls & DJ'
   },
   {
